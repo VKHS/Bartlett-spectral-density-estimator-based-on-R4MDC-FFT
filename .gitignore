@@ -1,0 +1,16 @@
+# generated
+build/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# simulation / tool output
+*.vcd
+*.vvp
+*.fst
+.Xil/
+*.jou
+vivado*.log
+vivado*.str
+vitis_hls.log
+octave-workspace
