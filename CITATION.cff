@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper listed under preferred-citation."
+title: "Bartlett spectral density estimator based on R4MDC FFT: Verilog RTL, Vitis HLS, Python and MATLAB models"
+type: software
+authors:
+  - family-names: "Khalili Sadaghiani"
+    given-names: "Abdolvahab"
+    affiliation: "Linköping University"
+    orcid: "https://orcid.org/0000-0003-4870-2768"
+repository-code: "https://github.com/VKHS/Bartlett-spectral-density-estimator-based-on-R4MDC-FFT"
+license: MIT
+version: "1.0.0"
+date-released: "2026-11-25"
+keywords:
+  - power spectral density
+  - Bartlett method
+  - radix-4 multi-path delay commutator
+  - R4MDC
+  - pipelined FFT
+  - safe scaling
+  - FPGA
+  - Verilog
+  - high-level synthesis
+preferred-citation:
+  type: conference-paper
+  title: "Hardware Implementation of High Speed Bartlett Spectral Density Estimator Based on R4MDC FFT"
+  authors:
+    - family-names: "Khalili Sadaghiani"
+      given-names: "Abdolvahab"
+    - family-names: "Sheikhaei"
+      given-names: "Samad"
+  collection-title: "2019 27th Iranian Conference on Electrical Engineering (ICEE)"
+  conference:
+    name: "27th Iranian Conference on Electrical Engineering (ICEE)"
+    city: "Yazd"
+    country: "IR"
+  publisher:
+    name: "IEEE"
+  start: 1518
+  end: 1522
+  year: 2019
+  url: "https://ieeexplore.ieee.org/document/8786645"
