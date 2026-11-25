@@ -28,12 +28,12 @@ no rescaling and no overflow anywhere in the datapath.
 
 This repository implements that architecture four times, **bit-for-bit identical**:
 
-| | implementation | where | verified by |
-|---|---|---|---|
-| 🐍 | vectorised golden model + streaming delay-commutator model | [`python/`](python) | 22 unit tests, the reference for everything else |
-| 🔷 | MATLAB / GNU Octave model | [`matlab/`](matlab) | every FFT beat and PSD bin against the golden vectors |
-| ⚙️ | synthesizable Verilog-2005 RTL (parameterised N, W, T) | [`rtl/`](rtl) | self-checking bench, every FFT beat + every PSD bin, random input gaps |
-| 🧩 | Vitis HLS C++ kernel (AXI4-Stream, II = 1) | [`hls/`](hls) | C simulation (g++ or Vitis), also with the input split across many calls |
+| implementation | where | verified by |
+|---|---|---|
+| vectorised golden model + streaming delay-commutator model (Python) | [`python/`](python) | 22 unit tests; the reference for everything else |
+| MATLAB / GNU Octave model | [`matlab/`](matlab) | every FFT beat and PSD bin against the golden vectors |
+| synthesizable Verilog-2005 RTL (parameterised N, W, T) | [`rtl/`](rtl) | self-checking bench: every FFT beat + every PSD bin, random input gaps, latency; mutation-tested |
+| Vitis HLS C++ kernel (AXI4-Stream, II = 1) | [`hls/`](hls) | C simulation (g++ or Vitis), also with the input split across many calls |
 
 ---
 
