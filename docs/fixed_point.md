@@ -86,7 +86,7 @@ $q = \lfloor (s + 2^{T-2}) / 2^{T-1} \rfloor$ rounds the exact sum half up (one 
 2^{W+T-1}$ bounds $q$ to W+2 bits, and saturation brings it back to W bits.
 
 A rotation by $|W| = 1$ keeps data inside the unit circle, but it can grow **one component** by up to $\sqrt2$ when
-$|x| > 1$ (e.g. $(1, 1) \cdot e^{-j\pi/4} = (\sqrt2, 0)$). Saturation is the guard for that case. *Measured* with
+$|x| > 1$ (e.g. $`(1, 1) \cdot e^{-j\pi/4} = (\sqrt2, 0)`$). Saturation is the guard for that case. *Measured* with
 65 536 samples per N = 16…1024, at uniform angles on circles of radius $r$:
 
 | W = T | r = 0.95 | 0.99 | 0.999 | 1.0 | 1.2 |

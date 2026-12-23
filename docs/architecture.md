@@ -67,7 +67,7 @@ $3N/2$. The total delay storage becomes $7N/4 - 4$ words, against $5N/2 - 4$ for
 
 ## 3. The delay commutator
 
-Before stage $s \ge 1$, lane $p$ carries the stage-$(s-1)$ output $m = p$. Within every group of $4D$ consecutive
+Before stage $s \ge 1$, lane $p$ carries output $m = p$ of stage $s-1$. Within every group of $4D$ consecutive
 active cycles ($D = D_s = N/4^{s+1}$), lane $p$ carries the $4D$ samples of sub-transform $p$ in natural order, i.e.
 **chunks** $c = 0, 1, 2, 3$ of $D$ samples each. The next butterfly needs elements $j, j+D, j+2D, j+3D$ of *one*
 sub-transform at the same time, i.e. chunk $c$ of sub-transform $p$ must move to lane $c$. This is a transposition
