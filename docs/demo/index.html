@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bartlett PSD estimator on an R4MDC FFT: live demo</title>
+<meta name="description" content="Run the bit-accurate model of a streaming Bartlett power spectral density estimator in the browser and watch the registers of its radix-4 multi-path delay commutator FFT.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A spectrum estimator you can look inside">
+<meta property="og:description" content="Bit-accurate browser demo of a streaming Bartlett PSD estimator: take bits away, watch the noise floor, step through the registers of its R4MDC FFT.">
+<meta property="og:image" content="https://raw.githubusercontent.com/VKHS/Bartlett-spectral-density-estimator-based-on-R4MDC-FFT/main/docs/figures/social_preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#fbfbfa;--panel:#fff;--ink:#191919;--ink2:#5f5f5f;--line:#e2e1dd;--grid:#ecebe8;--accent:#1f6fc9;
+--c0:#257de0;--c1:#e4611f;--c2:#009f80;--c3:#6a4ce2;--warn:#d9531e;--idle:#f0efec;--used:#dddbd6;--shadow:0 1px 2px rgba(0,0,0,.05)}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--panel:#1d1d1d;--ink:#f0efec;--ink2:#a9a7a2;--line:#343331;--grid:#2a2927;
+--accent:#6fb0f5;--c0:#3b8ce8;--c1:#ef7238;--c2:#12b392;--c3:#8a70f2;--warn:#f08a5a;--idle:#262624;--used:#3a3937;--shadow:none}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main,header,footer{max-width:1180px;margin:0 auto;padding:0 20px}
+header{padding-top:34px}
+h1{font-size:clamp(1.55rem,3.6vw,2.3rem);line-height:1.18;margin:0 0 10px;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:1.3rem;margin:44px 0 6px;letter-spacing:-.005em}
+p{margin:0 0 12px;max-width:74ch}
+a{color:var(--accent)}
+.lead{color:var(--ink2);font-size:1.05rem}
+.btn{display:inline-block;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:8px 14px;font:inherit;font-size:.95rem;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--accent)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.btn.main{color:#10151b}}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.split{display:grid;grid-template-columns:290px minmax(0,1fr);gap:18px;margin-top:16px}
+@media (max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+form{padding:16px;display:grid;gap:13px;align-content:start}
+label,.lab{display:block;font-size:.88rem;color:var(--ink2);margin-bottom:4px}
+.val{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+select,input[type=file]{width:100%;font:inherit;font-size:.95rem;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--accent);margin:0}
+.seg{display:flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.seg button{flex:1;border:0;border-left:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:.93rem;padding:6px 4px;cursor:pointer}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.seg button[aria-pressed=true]{color:#10151b}}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:.92rem;color:var(--ink);margin:0}
+.check input{margin-top:5px;accent-color:var(--accent)}
+.plot{padding:14px 16px 10px;position:relative;min-width:0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.88rem;color:var(--ink2);margin-bottom:6px}
+.key{display:inline-flex;align-items:center;gap:7px}
+.key svg{flex:none}
+#chart{width:100%;display:block;touch-action:pan-y}
+#tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:.84rem;box-shadow:0 4px 14px rgba(0,0,0,.14);opacity:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stats{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);border-top:1px solid var(--line);margin:8px -16px -10px;border-radius:0 0 12px 12px;overflow:hidden}
+.stats div{background:var(--panel);padding:10px 14px;flex:1 1 128px}
+.stats b{display:block;font-size:1.12rem;font-variant-numeric:tabular-nums}
+.stats span{font-size:.82rem;color:var(--ink2)}
+.say{margin:12px 0 0;font-size:.95rem}
+.pipe{margin-top:16px;padding:14px 16px}
+.scroll{overflow-x:auto}
+#pipe{min-width:940px;width:100%;display:block}
+#pipe text{font-family:inherit;fill:var(--ink)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.bar input[type=range]{flex:1 1 220px;width:auto}
+#now{min-height:3.1em;margin:12px 0 10px}
+.hint{display:none;color:var(--ink2);font-size:.86rem;margin:0 0 6px}
+@media (max-width:980px){.hint{display:block}}
+footer{color:var(--ink2);font-size:.88rem;padding-top:34px;padding-bottom:44px}
+footer p{max-width:90ch}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em}
+</style>
+</head>
+<body>
+<header>
+  <h1>A spectrum estimator you can look inside</h1>
+  <p class="lead">Streaming hardware that measures a power spectral density: a radix-4 multi-path delay commutator (R4MDC) FFT with
+  an averaging unit behind it. This page computes the same integers as the Verilog design, bit for bit.</p>
+  <p><a class="btn main" href="https://github.com/VKHS/Bartlett-spectral-density-estimator-based-on-R4MDC-FFT">Source on GitHub</a>
+  <a class="btn" href="https://doi.org/10.1109/IranianCEE.2019.8786645">The paper</a></p>
+</header>
+<main>
+<h2 id="estimate">1. Measure a spectrum</h2>
+<p>Take bits away and see where the arithmetic noise appears. The dashed line is not fitted; it is the closed formula from the documentation.</p>
+<div class="split">
+  <form class="panel" id="controls" onsubmit="return false">
+    <div><label for="sig">Signal</label>
+      <select id="sig">
+        <option value="ar4">Two sharp peaks, 65 dB range (AR process)</option>
+        <option value="tones">Two tones in noise</option>
+        <option value="white">White noise</option>
+        <option value="ecg">Electrocardiogram, 360 Hz</option>
+        <option value="file">My own data (CSV)</option>
+      </select></div>
+    <div id="filebox" hidden><label for="file">One number per line; the file stays on this computer</label><input type="file" id="file" accept=".csv,.txt,.dat"></div>
+    <div><span class="lab">Transform length N</span><div class="seg" id="n" role="group" aria-label="Transform length">
+      <button type="button" value="2">16</button><button type="button" value="3" aria-pressed="true">64</button><button type="button" value="4">256</button></div></div>
+    <div><label for="w">Data word W: <span class="val" id="wv"></span> bits</label><input type="range" id="w" min="6" max="18" value="10"></div>
+    <div><label for="t">Twiddle word T: <span class="val" id="tv"></span> bits</label><input type="range" id="t" min="5" max="18" value="12"></div>
+    <div><label for="lvl">Input level: <span class="val" id="lv"></span> dBFS rms</label><input type="range" id="lvl" min="-60" max="-12" value="-16"></div>
+    <div><span class="lab">Window at the input</span><div class="seg" id="win" role="group" aria-label="Window">
+      <button type="button" value="0" aria-pressed="true">none</button><button type="button" value="1">Hann</button></div></div>
+    <div><span class="lab">Show</span><div class="seg" id="avg" role="group" aria-label="Estimates shown">
+      <button type="button" value="1" aria-pressed="true">one estimate</button><button type="button" value="16">mean of 16</button></div></div>
+    <label class="check"><input type="checkbox" id="mirror"> <span>Read bin N − k instead of k (same spectrum for real input, no truncation offset)</span></label>
+    <button type="button" class="btn" id="again">New record</button>
+  </form>
+  <div class="panel plot">
+    <div class="legend" id="legend"></div>
+    <svg id="chart" role="img" aria-label="Power spectral density"></svg>
+    <div id="tip" role="status"></div>
+    <div class="stats" id="stats"></div>
+  </div>
+</div>
+<p class="say" id="say" aria-live="polite"></p>
+
+<h2 id="inside">2. Watch the registers</h2>
+<p>Each square is one register of the design for N = 16, recorded from a simulation of the Verilog code. A number names the word it holds.
+<b>Words of the same colour meet in the next butterfly.</b> Follow one colour and you see what the delay commutator is for: four words that
+arrive one after the other on one lane leave together on four lanes.</p>
+<div class="panel pipe">
+  <p class="hint">Scroll sideways to follow the data to the accumulator.</p>
+  <div class="scroll"><svg id="pipe" viewBox="0 0 1240 400" role="img" aria-label="Registers of the pipeline"></svg></div>
+  <div class="bar">
+    <button type="button" class="btn main" id="play">Play</button>
+    <button type="button" class="btn" id="back" aria-label="One clock back">−1</button>
+    <button type="button" class="btn" id="step" aria-label="One clock forward">+1</button>
+    <input type="range" id="clk" min="0" max="95" value="0" aria-label="Clock cycle">
+    <label class="lab" style="margin:0" for="speed">Speed</label>
+    <select id="speed" style="width:auto"><option value="700">slow</option><option value="330" selected>normal</option><option value="140">fast</option></select>
+  </div>
+  <p id="now" aria-live="polite"></p>
+  <div class="legend"><span class="key"><svg width="16" height="16"><rect width="16" height="16" rx="3" fill="var(--c0)"/></svg>even frame</span>
+    <span class="key"><svg width="16" height="16"><rect x="1" y="1" width="14" height="14" rx="3" fill="var(--c0)" fill-opacity=".22" stroke="var(--c0)" stroke-width="2"/></svg>odd frame</span>
+    <span class="key"><svg width="16" height="16"><rect width="16" height="16" rx="3" fill="var(--used)"/></svg>already used</span>
+    <span class="key"><svg width="16" height="16"><rect x=".5" y=".5" width="15" height="15" rx="3" fill="var(--idle)" stroke="var(--line)"/></svg>nothing useful</span></div>
+</div>
+</main>
+<footer>
+  <p>A. V. Khalili Sadaghiani and S. Sheikhaei, “Hardware Implementation of High Speed Bartlett Spectral Density Estimator Based on R4MDC FFT”,
+  ICEE 2019, <a href="https://doi.org/10.1109/IranianCEE.2019.8786645">doi:10.1109/IranianCEE.2019.8786645</a>.</p>
+  <p>Electrocardiogram: <a href="https://physionet.org/content/mitdb/1.0.0/">MIT-BIH Arrhythmia Database</a>, record 208, lead MLII; G. B. Moody and
+  R. G. Mark, IEEE Eng. in Med. and Biol. 20(3), 2001; A. L. Goldberger et al., Circulation 101(23), 2000. Licence: ODC Attribution License v1.0.</p>
+</footer>
+<script src="model.js"></script>
+<script src="trace_n16.js"></script>
+<script src="ecg_mitdb208.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>
