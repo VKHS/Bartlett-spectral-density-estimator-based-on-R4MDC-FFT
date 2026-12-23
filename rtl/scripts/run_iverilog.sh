@@ -2,7 +2,10 @@
 # =============================================================================
 # Compile and run the self-checking RTL test bench with Icarus Verilog.
 #
-#   rtl/scripts/run_iverilog.sh [N] [W] [T] [GAPS]      default: 64 16 16 1
+#   rtl/scripts/run_iverilog.sh [N] [W] [T] [GAPS] [GATE]      default: 64 16 16 1 0
+#
+#   GAPS  idle eighths of in_valid (0 .. 7)
+#   GATE  GATE_IDLE parameter of the design (0 or 1)
 #
 # Generates the golden vectors if they are missing, stages them into
 # build/rtl/N<N>_W<W>_T<T>/ under fixed names, runs the bench and exits
@@ -12,7 +15,7 @@
 # =============================================================================
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-N=${1:-64}; W=${2:-16}; T=${3:-16}; GAPS=${4:-1}
+N=${1:-64}; W=${2:-16}; T=${3:-16}; GAPS=${4:-1}; GATE=${5:-0}
 case "$N" in
     16) LOG4N=2 ;; 64) LOG4N=3 ;; 256) LOG4N=4 ;; 1024) LOG4N=5 ;;
     *) echo "N must be 16, 64, 256 or 1024" >&2; exit 2 ;;
@@ -33,7 +36,7 @@ TB=tb_bartlett_psd_r4mdc
 DEFS=()
 [ "${DUMP_VCD:-0}" = "1" ] && DEFS+=(-DDUMP_VCD)
 iverilog -g2005 -Wall "${DEFS[@]}" -o "$RUN/sim.vvp" -s "$TB" \
-    -P"$TB.LOG4N=$LOG4N" -P"$TB.W=$W" -P"$TB.T=$T" -P"$TB.NEST=$NEST" -P"$TB.GAPS=$GAPS" \
+    -P"$TB.LOG4N=$LOG4N" -P"$TB.W=$W" -P"$TB.T=$T" -P"$TB.NEST=$NEST" -P"$TB.GAPS=$GAPS" -P"$TB.GATE_IDLE=$GATE" \
     "$SRC"/*.v "$ROOT/rtl/tb/$TB.v"
 ( cd "$RUN" && vvp -n sim.vvp | tee sim.log )
 grep -q '^PASS' "$RUN/sim.log"

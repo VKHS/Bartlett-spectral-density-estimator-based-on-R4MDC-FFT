@@ -11,6 +11,11 @@
 //   W        data word length, Q1.(W-1) input, W-bit datapath (no growth)
 //   T        twiddle word length, Q1.(T-1)
 //   TW_FILE  twiddle ROM image tw_N<N>_T<T>.mem
+//   GATE_IDLE  0 (default): every register follows in_valid, as in the plain
+//              R4MDC.  1: butterflies and coefficient registers are enabled
+//              only in the N/4 cycles per frame in which their operands are
+//              valid; every output beat is bit-identical, the arithmetic
+//              stops toggling in between (docs/experiments.md, E9).
 //
 // The estimate averages K = N non-overlapping N-sample segments, i.e. one PSD
 // per N^2 input samples.  It leaves in N/4 beats of four bins:
@@ -28,7 +33,8 @@ module bartlett_psd_r4mdc #(
     parameter integer LOG4N   = 3,
     parameter integer W       = 16,
     parameter integer T       = 16,
-    parameter         TW_FILE = "tw_N64_T16.mem"
+    parameter         TW_FILE = "tw_N64_T16.mem",
+    parameter integer GATE_IDLE = 0
 ) (
     input  wire                        clk,
     input  wire                        rst,
@@ -46,7 +52,7 @@ module bartlett_psd_r4mdc #(
 
     wire ce = in_valid;
 
-    r4mdc_fft #(.LOG4N(LOG4N), .W(W), .T(T), .TW_FILE(TW_FILE)) u_fft (
+    r4mdc_fft #(.LOG4N(LOG4N), .W(W), .T(T), .TW_FILE(TW_FILE), .GATE_IDLE(GATE_IDLE)) u_fft (
         .clk(clk), .rst(rst), .ce(ce),
         .x_re(in_re), .x_im(in_im),
         .y(fft_y), .y_valid(fft_valid), .y_tau(fft_tau));

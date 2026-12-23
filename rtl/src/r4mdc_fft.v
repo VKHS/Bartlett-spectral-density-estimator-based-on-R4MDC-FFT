@@ -21,7 +21,8 @@ module r4mdc_fft #(
     parameter integer LOG4N   = 3,
     parameter integer W       = 16,
     parameter integer T       = 16,
-    parameter         TW_FILE = "tw_N64_T16.mem"
+    parameter         TW_FILE = "tw_N64_T16.mem",
+    parameter integer GATE_IDLE = 0
 ) (
     input  wire                 clk,
     input  wire                 rst,
@@ -38,15 +39,18 @@ module r4mdc_fft #(
     localparam integer LW    = 2*W;
     localparam integer LAT   = N + 4*LOG4N - 3;
 
-    // ---- global sample counter and start-up counter
-    reg [LOG2N-1:0] cnt;      // t mod N
+    // ---- control: every unit owns a modulo-N phase counter that reset presets
+    //      to minus its reference cycle, so "t - reference" is a register output
+    //      and no subtractor sits in front of the switches and the twiddle ROMs.
+    //      Here: phase of the output frame and start-up counter.
+    reg [LOG2N-1:0] pos;      // (t - LAT) mod N
     reg [LOG2N:0]   warm;     // min(t, LAT)
     always @(posedge clk) begin
         if (rst) begin
-            cnt  <= {LOG2N{1'b0}};
+            pos  <= -LAT;
             warm <= {(LOG2N+1){1'b0}};
         end else if (ce) begin
-            cnt <= cnt + 1'b1;
+            pos <= pos + 1'b1;
             if (warm != LAT) warm <= warm + 1'b1;
         end
     end
@@ -64,13 +68,13 @@ module r4mdc_fft #(
     generate
         for (s = 0; s < LOG4N; s = s + 1) begin : g_stage
             if (s == 0) begin : g_first
-                r4mdc_stage0 #(.LOG4N(LOG4N), .W(W), .T(T), .TW_FILE(TW_FILE)) u_stage (
-                    .clk(clk), .ce(ce), .cnt(cnt), .x(x_q),
+                r4mdc_stage0 #(.LOG4N(LOG4N), .W(W), .T(T), .TW_FILE(TW_FILE), .GATE_IDLE(GATE_IDLE)) u_stage (
+                    .clk(clk), .rst(rst), .ce(ce), .x(x_q),
                     .y0(chain[0*LW +: LW]), .y1(chain[1*LW +: LW]),
                     .y2(chain[2*LW +: LW]), .y3(chain[3*LW +: LW]));
             end else begin : g_next
-                r4mdc_stage #(.LOG4N(LOG4N), .W(W), .T(T), .STAGE(s), .TW_FILE(TW_FILE)) u_stage (
-                    .clk(clk), .ce(ce), .cnt(cnt),
+                r4mdc_stage #(.LOG4N(LOG4N), .W(W), .T(T), .STAGE(s), .TW_FILE(TW_FILE), .GATE_IDLE(GATE_IDLE)) u_stage (
+                    .clk(clk), .rst(rst), .ce(ce),
                     .x0(chain[((s-1)*4+0)*LW +: LW]), .x1(chain[((s-1)*4+1)*LW +: LW]),
                     .x2(chain[((s-1)*4+2)*LW +: LW]), .x3(chain[((s-1)*4+3)*LW +: LW]),
                     .y0(chain[(s*4+0)*LW +: LW]),     .y1(chain[(s*4+1)*LW +: LW]),
@@ -82,7 +86,6 @@ module r4mdc_fft #(
     assign y = chain[(LOG4N-1)*4*LW +: 4*LW];
 
     // ---- frame window of the last stage: N/4 beats out of every N cycles
-    wire [LOG2N-1:0] pos = cnt - LAT;
     assign y_valid = (warm == LAT) && (pos < (N/4));
     assign y_tau   = pos[LOG2N-3:0];
 

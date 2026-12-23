@@ -10,9 +10,12 @@
 //      exp_psd.mem  every PSD beat (4 lanes) of every estimate
 //      exp_bin.mem  bin indices of the N/4 beats
 //      twiddle.mem  twiddle ROM image for (N, T)
-// and checks, bit for bit, the FFT tap and the PSD output.  With GAPS = 1 the
-// input valid is de-asserted pseudo-randomly (~1 cycle in 8) to exercise the
-// clock-enable path.  Prints PASS / FAIL.
+// and checks, bit for bit, the FFT tap and the PSD output.  GAPS = g (0 .. 7)
+// de-asserts the input valid pseudo-randomly in g of 8 cycles to exercise the
+// clock-enable path; GATE_IDLE is passed to the design.  Prints PASS / FAIL.
+//
+// Waveforms: compile with -DDUMP_VCD (add -DDUMP_STOP=<n> to stop dumping
+// after n input samples).
 // =============================================================================
 module tb_bartlett_psd_r4mdc;
 
@@ -20,7 +23,8 @@ module tb_bartlett_psd_r4mdc;
     parameter integer W     = 16;
     parameter integer T     = 16;
     parameter integer NEST  = 2;     // Bartlett estimates in the vector set
-    parameter integer GAPS  = 1;     // 1: random idle cycles on in_valid
+    parameter integer GAPS  = 1;     // idle eighths of in_valid (0 .. 7)
+    parameter integer GATE_IDLE = 0; // operand gating of the arithmetic units
 
     localparam integer LOG2N  = 2*LOG4N;
     localparam integer N      = 1 << LOG2N;
@@ -48,7 +52,7 @@ module tb_bartlett_psd_r4mdc;
     wire                fft_valid;
     wire [LOG2N-3:0]    fft_tau;
 
-    bartlett_psd_r4mdc #(.LOG4N(LOG4N), .W(W), .T(T), .TW_FILE("twiddle.mem")) dut (
+    bartlett_psd_r4mdc #(.LOG4N(LOG4N), .W(W), .T(T), .TW_FILE("twiddle.mem"), .GATE_IDLE(GATE_IDLE)) dut (
         .clk(clk), .rst(rst),
         .in_valid(in_valid), .in_re(in_re), .in_im(in_im),
         .out_valid(out_valid), .out_last(out_last), .out_bin(out_bin), .out_psd(out_psd),
@@ -67,6 +71,10 @@ module tb_bartlett_psd_r4mdc;
 `ifdef DUMP_VCD
         $dumpfile("tb_bartlett_psd_r4mdc.vcd");
         $dumpvars(0, tb_bartlett_psd_r4mdc);
+`ifdef DUMP_STOP
+        wait (k_in >= `DUMP_STOP);
+        $dumpoff;
+`endif
 `endif
     end
 
@@ -78,7 +86,7 @@ module tb_bartlett_psd_r4mdc;
             in_valid <= 1'b0;
         end else begin
             lfsr <= {lfsr[14:0], lfsr[15] ^ lfsr[13] ^ lfsr[12] ^ lfsr[10]};
-            if ((k_in < NSAMP + FLUSH) && ((GAPS == 0) || (lfsr[2:0] != 3'b000))) begin
+            if ((k_in < NSAMP + FLUSH) && (lfsr[2:0] >= GAPS)) begin
                 in_valid <= 1'b1;
                 if (k_in < NSAMP) begin
                     in_re <= in_mem[k_in][2*W-1:W];
@@ -96,13 +104,19 @@ module tb_bartlett_psd_r4mdc;
 
     // ---- checkers
     integer ce_cycles = 0;       // clock-enabled cycles since reset
+    integer clk_cycles = 0;      // clock cycles since reset
+    integer clk_first = -1;      // clock cycle of the first FFT beat
+    integer clk_last = 0;        // clock cycle of the last PSD beat
     integer fb = 0, pb = 0;      // FFT / PSD beats seen
     integer fft_err = 0, psd_err = 0;
     integer fft_first = -1;      // ce-cycle of the first FFT beat
     always @(posedge clk) begin
         if (!rst) begin
             if (in_valid && fft_valid) begin
-                if (fft_first < 0) fft_first = ce_cycles;
+                if (fft_first < 0) begin
+                    fft_first = ce_cycles;
+                    clk_first = clk_cycles;
+                end
                 if (fb < NFBEAT) begin
                     if ((fft_y !== fft_mem[fb]) || (fft_tau !== (fb % Q))) begin
                         if (fft_err < 8)
@@ -124,8 +138,10 @@ module tb_bartlett_psd_r4mdc;
                     end
                 end
                 pb = pb + 1;
+                clk_last = clk_cycles;
             end
             if (in_valid) ce_cycles = ce_cycles + 1;
+            clk_cycles = clk_cycles + 1;
         end
     end
 
@@ -135,11 +151,12 @@ module tb_bartlett_psd_r4mdc;
         rst <= 1'b0;
         wait (k_in == NSAMP + FLUSH);
         repeat (16) @(posedge clk);
-        $display("R4MDC Bartlett PSD RTL test: N=%0d W=%0d T=%0d K=%0d, %0d samples, gaps=%0d",
-                 N, W, T, N, NSAMP, GAPS);
+        $display("R4MDC Bartlett PSD RTL test: N=%0d W=%0d T=%0d K=%0d, %0d samples, gaps=%0d, gate_idle=%0d",
+                 N, W, T, N, NSAMP, GAPS, GATE_IDLE);
         $display("  FFT latency : %0d cycles (expected %0d)", fft_first, LAT);
         $display("  FFT beats   : %0d checked, %0d mismatches", (fb < NFBEAT) ? fb : NFBEAT, fft_err);
         $display("  PSD beats   : %0d/%0d, %0d mismatches", pb, NPBEAT, psd_err);
+        $display("  clocks      : first FFT beat at %0d, last PSD beat at %0d", clk_first, clk_last);
         if ((fft_err == 0) && (psd_err == 0) && (fb >= NFBEAT) && (pb == NPBEAT) && (fft_first == LAT))
             $display("PASS");
         else

@@ -11,19 +11,25 @@
 // x[n+3N/4] (n = 0..N/4-1).  This is functionally the classic R4MDC input
 // commutator with delays 3N/4, N/2, N/4, but needs 3N/4 instead of 3N/2 words.
 //
-// Timing (cycle t, cnt = t mod N, x = registered sample x[t-1]):
+// Timing (cycle t counts enabled cycles from reset, x = registered sample x[t-1]):
 //      butterfly inputs of frame 0, n = 0 in cycle B0 = 3N/4 + 1
 //      twiddle index n = (t - B0) mod N/4;  outputs valid in cycle B0 + 3.
+//
+// The operands are a valid butterfly set only while (t - B0) mod N < N/4.
+// GATE_IDLE = 1 enables the butterfly and the coefficient registers in that
+// window only, so the arithmetic holds its last value for the other 3N/4
+// cycles instead of processing data that nobody reads.
 // =============================================================================
 module r4mdc_stage0 #(
     parameter integer LOG4N   = 3,
     parameter integer W       = 16,
     parameter integer T       = 16,
-    parameter         TW_FILE = "tw_N64_T16.mem"
+    parameter         TW_FILE = "tw_N64_T16.mem",
+    parameter integer GATE_IDLE = 0
 ) (
     input  wire               clk,
+    input  wire               rst,
     input  wire               ce,
-    input  wire [2*LOG4N-1:0] cnt,
     input  wire [2*W-1:0]     x,
     output wire [2*W-1:0]     y0,
     output wire [2*W-1:0]     y1,
@@ -42,18 +48,25 @@ module r4mdc_stage0 #(
     delay_line #(.WIDTH(2*W), .DEPTH(Q)) u_tap2 (.clk(clk), .ce(ce), .din(tap1), .dout(tap2));
     delay_line #(.WIDTH(2*W), .DEPTH(Q)) u_tap3 (.clk(clk), .ce(ce), .din(tap2), .dout(tap3));
 
+    // ---- schedule: phase (t - B0) mod N, twiddle index n = (t - B0) mod N/4,
+    //      operand window
+    reg [LOG2N-1:0] t_bf;
+    always @(posedge clk) begin
+        if (rst)     t_bf <= -B0;
+        else if (ce) t_bf <= t_bf + 1'b1;
+    end
+    wire [LOG2N-1:0] n_idx  = t_bf & (Q - 1);
+    wire             active = (t_bf[LOG2N-1:LOG2N-2] == 2'b00);
+    wire             ce_op  = ce && (active || (GATE_IDLE == 0));
+
     // ---- safe-scaled radix-4 butterfly
     wire [2*W-1:0] bf0, bf1, bf2, bf3;
     r4_butterfly #(.W(W)) u_bf (
-        .clk(clk), .ce(ce), .a(tap3), .b(tap2), .c(tap1), .d(x),
+        .clk(clk), .ce(ce_op), .a(tap3), .b(tap2), .c(tap1), .d(x),
         .x0(bf0), .x1(bf1), .x2(bf2), .x3(bf3));
 
-    // ---- twiddles W_N^(n m), n = (t - B0) mod N/4
-    wire [LOG2N-1:0] t_bf  = cnt - B0;
-    wire [LOG2N-1:0] n_idx = t_bf & (Q - 1);
-
     r4_twiddle_stage #(.LOG2N(LOG2N), .W(W), .T(T), .STAGE(0), .TW_FILE(TW_FILE)) u_tw (
-        .clk(clk), .ce(ce), .n_idx(n_idx),
+        .clk(clk), .rst(rst), .ce(ce), .ce_op(ce_op), .n_idx(n_idx),
         .x0(bf0), .x1(bf1), .x2(bf2), .x3(bf3),
         .y0(y0), .y1(y1), .y2(y2), .y3(y3));
 
