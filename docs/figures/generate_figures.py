@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""Regenerate every figure of the repository.
+"""Regenerate the block diagrams and the model plots of the repository.
 
-    python docs/figures/generate_figures.py                 # all figures into docs/figures/
+    python docs/figures/generate_figures.py                 # all of them into docs/figures/
     python docs/figures/generate_figures.py --only fig04    # one figure
     python docs/figures/generate_figures.py --out /tmp/f --format pdf
 
-Block diagrams (fig01-fig06) are written as SVG, result plots (fig07-fig11)
-as PNG; --format overrides both.  All numbers in the result plots come from
-the bit-accurate models in python/bartlett_r4mdc.
+fig01 - fig06   block diagrams (SVG)                                    diagrams.py
+fig07 - fig11   plots of the bit-accurate models (PNG)                  results.py
+fig21 - fig22   module tree with measured resources, word formats (SVG) structure.py
+fig23 - fig25   views of an RTL register trace, needs Icarus Verilog    rtl_views.py
+
+--format overrides the file type.  The figures of the experiments (fig12 - fig20) are
+drawn by experiments/e01 ... e09, the animation and the preview picture by hero.py.
 """
 
 from __future__ import annotations
@@ -25,12 +29,17 @@ figlib.setup_style()
 
 import diagrams  # noqa: E402
 import results  # noqa: E402
+import rtl_views  # noqa: E402
+import structure  # noqa: E402
 
+MODULES = (diagrams, results, structure, rtl_views)
 
 FIG_IDS = {
     "fig_system": "fig01", "fig_datapath": "fig02", "fig_units": "fig03", "fig_commutator": "fig04",
     "fig_sfg16": "fig05", "fig_timing": "fig06", "fig_psd_demo": "fig07", "fig_word_length": "fig08",
     "fig_variance_resolution": "fig09", "fig_scaling": "fig10", "fig_cost": "fig11",
+    "fig_hierarchy": "fig21", "fig_word_formats": "fig22", "fig_walkthrough": "fig23",
+    "fig_reservation": "fig24", "fig_control": "fig25",
 }
 
 
@@ -47,9 +56,9 @@ def main() -> int:
 
         def save(fig, out_dir, name, formats=None):
             return orig(fig, out_dir, name, formats=(a.format,))
-        diagrams.save = save
-        results.save = save
-    for fn in diagrams.ALL + results.ALL:
+        for m in MODULES:
+            m.save = save
+    for fn in (fn for m in MODULES for fn in m.ALL):
         if a.only and a.only not in fn.__name__ and a.only != FIG_IDS.get(fn.__name__):
             continue
         for p in fn(out):

@@ -51,7 +51,9 @@ the eight output components are
 Each is a sum of four scaled components with **at most two negations**. A negated term lies in
 $[-2^{W-3}+1, 2^{W-3}]$, so
 
-$$X_0:\ [-2^{W-1},\ 2^{W-1}-4], \qquad X_{1,2,3}:\ [-2^{W-1}+2,\ 2^{W-1}-2].$$
+```math
+X_0:\ [-2^{W-1},\ 2^{W-1}-4], \qquad X_{1,2,3}:\ [-2^{W-1}+2,\ 2^{W-1}-2].
+```
 
 Every butterfly output fits in W bits **for every possible input word**, not only for inputs inside the unit circle,
 so the W-bit adders need no guard bits. The first-level sums $a'\pm c'$, $b' \pm d'$ need only W−1 bits. The test
@@ -62,8 +64,8 @@ both ends, $-2^{W-1}$ and $2^{W-1}-2$, are reached.
 
 ## 3. Twiddle quantisation
 
-$w_r = \mathrm{sat}_T\lfloor \cos(2\pi e/N)\,2^{T-1} + \tfrac12 \rfloor$,
-$w_i = \mathrm{sat}_T\lfloor -\sin(2\pi e/N)\,2^{T-1} + \tfrac12 \rfloor$. One table of N entries
+$`w_r = \mathrm{sat}_T\lfloor \cos(2\pi e/N)\,2^{T-1} + \tfrac12 \rfloor`$,
+$`w_i = \mathrm{sat}_T\lfloor -\sin(2\pi e/N)\,2^{T-1} + \tfrac12 \rfloor`$. One table of N entries
 (`rtl/mem/tw_N<N>_T<T>.mem`) holds every twiddle; the multiplier of stage $s$, lane $m$ reads entry $e = n m 4^s$.
 
 * **+1 is not representable** in Q1.(T−1), so entries that round to $+2^{T-1}$ saturate to $2^{T-1}-1$:
@@ -107,28 +109,48 @@ $K = N$ of them is below $2^{2W-1+\log_2 N} < 2^{2W+\log_2 N}$. No accumulator o
 
 ---
 
-## 6. The DC offset of floor scaling
+## 6. The systematic error of floor scaling
 
 $\lfloor a/4 \rfloor$ truncates toward $-\infty$: the error is $0, -\tfrac14, -\tfrac12, -\tfrac34$ LSB with mean
-$-\tfrac38$ LSB per component. In outputs $X_1, X_2, X_3$ the four errors enter with mixed signs and cancel on average.
-In $X_0$ they add: $-\tfrac32$ LSB per stage. Only the all-$X_0$ path leads to **bin 0**, so $Y[0]$ carries a
-deterministic offset of about $-1.5\,S$ LSB in each component. *Measured* for N = 64 (S = 3): −4.46 … −4.52 LSB,
-matching the prediction of −4.5.
+$-\tfrac38$ LSB per component. In outputs $X_1, X_2, X_3$ of a butterfly the four means enter with mixed signs and
+cancel. In $X_0$ they add up to $-\tfrac32$ LSB.
 
-Effect on the PSD (*measured*, N = 64, complex white input uniform in $|x| \le 0.5$, 8 estimates):
+**It reaches a quarter of the spectrum, not only bin 0.** An offset leaves a stage constant over the sub-transform of
+lane 0, so the next stage passes it on through its own output $X_0$ only. Bin $k$ leaves stage $s$ through output
+$m$ = digit $s$ of $k$ in base 4, lowest digit first. The offset that survives to the end is therefore set by the
+**leading zeros** of $k$:
 
-| W | bin 0 relative bias | other bins |
-|---:|---:|---:|
-| 8 | +129 % | +8.0 % |
-| 10 | +7.7 % | +0.55 % |
-| 12 | +0.44 % | +0.03 % |
-| 16 | +0.005 % | −0.0003 % |
+```math
+o[k] = -\tfrac32\, z(k)\ \text{LSB in the real and in the imaginary part},
+```
 
-The offset matters only for the DC bin at short word lengths and small signals. The positive bias of the other bins
-at W = 8 is the quantisation-noise floor adding power, the effect visible in Fig. 8a. If the DC bin matters at
-$W \le 10$, round instead of truncating in the scaler ($\lfloor (a+2)/4 \rfloor$, mean error $+\tfrac18$ LSB; it then
-needs a saturation on $X_0$, because four rounded-up maxima reach $2^{W-1}$), or remove the mean before the estimator.
-The repository keeps the plain shift, which is wiring only.
+with $z(k)$ the number of leading zero digits of $k$ written with $S$ base-4 digits. Bins $k \ge N/4$ have $z = 0$ and no
+offset; bins $N/16 \le k < N/4$ have $-1.5$ LSB, bins $N/64 \le k < N/16$ have $-3$ LSB, and bin 0 has $`-1.5\,S`$ LSB.
+[Experiment E1](experiments.md#e1-arithmetic-noise-floor) confirms the formula within 0.016 LSB for every bin of N = 16,
+64 and 256.
+
+Together with the random rounding error (variance $c$ per component, 0.43 LSB² for N = 64) the PSD is too high by
+$2(c + o^2)$ LSB² per frame. *Measured* bias for N = 64, complex white input uniform in $|x| \le 0.5$, 200 estimates,
+and the model of [`noise_model.py`](../python/bartlett_r4mdc/noise_model.py) in brackets:
+
+| W | output level | bins 16 … 63 | bins 4 … 15 | bins 1 … 3 | bin 0 |
+|---:|---:|---:|---:|---:|---:|
+| 8 | 5.7 LSB | +2.6 % (2.7) | +16 % (17) | +59 % (59) | +130 % (129) |
+| 10 | 23 LSB | +0.22 % (0.17) | +1.1 % (1.0) | +3.7 % (3.7) | +8.4 % (8.1) |
+| 12 | 91 LSB | +0.01 % (0.01) | +0.07 % (0.07) | +0.24 % (0.23) | +0.59 % (0.50) |
+| 16 | 1 448 LSB | 0.00 % | 0.00 % | 0.00 % | +0.01 % |
+
+**What to do about it.**
+
+* *Real input:* read bin $N-k$ instead of $k$. Both hold the same estimate, and bins above $N/4$ have no offset.
+* *Enough bits:* the bias falls with the square of the output level. At W = 16 it is irrelevant.
+* *Another scaler:* a carry-in of 1 on the last adder of $X_0$ cancels two thirds of the offset and needs no hardware; dividing after
+  the adders with rounding removes nearly all of it. [Experiment E6](experiments.md#e6-ablation-of-the-arithmetic) compares the
+  variants and their cost. The design keeps the plain shift, so that all implementations stay bit-identical to release 1.0.0.
+
+**The two lowest input bits are never used.** The first operation on every sample is $\lfloor x/4 \rfloor$. Inputs that
+differ only in their two low bits give the same output, bit for bit. A $b$-bit converter therefore needs $W \ge b + 2$,
+left-aligned.
 
 ---
 

@@ -5,8 +5,6 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-import numpy as np
-
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "python"))
 
@@ -137,7 +135,7 @@ def fig_system(out):
 
     # ---- control
     block(ax, 2.35, 0.25, 25.8, 1.45, "", color="gray", fill=tint("#8a8a8a", 0.9), edge=GRAY, rounding=0.2)
-    label(ax, 15.25, 1.2, "control:  sample counter  t mod N   ·   start-up counter (latency N + 4S − 3)"
+    label(ax, 15.25, 1.2, "control:  phase counters, preset by reset   ·   start-up counter (latency N + 4S − 3)"
           "   ·   frame counter  f = 0 … K−1   (K = N)", fs=8.4, color=INK)
     label(ax, 15.25, 0.62, r"switch state $c=\lfloor (t-T_s)/D_s\rfloor$ mod 4     twiddle index "
           r"$n=(t-B_s)$ mod $D_s$     first $=(f=0)$, last $=(f=K-1)$", fs=7.7, color=INK2)
@@ -145,7 +143,7 @@ def fig_system(out):
         line(ax, [xc, xc], [1.7, 4.95], color=GRAY, lw=0.9, ls=(0, (3, 2)))
     for xc in (7.6 + 0.0, 12.3):
         line(ax, [xc, xc], [1.7, 4.15], color=GRAY, lw=0.9, ls=(0, (3, 2)))
-    line(ax, [26.2, 26.2], [1.7, 4.65], color=GRAY, lw=0.9, ls=(0, (3, 2)))
+    line(ax, [26.2, 26.2], [1.7, 3.85], color=GRAY, lw=0.9, ls=(0, (3, 2)))
 
     # ---- equations
     block(ax, 21.95, 11.05, 10.3, 2.3, "", color="orange", fill="white", lw=1.0, rounding=0.2)
@@ -166,7 +164,7 @@ def fig_system(out):
 # Fig. 2 -- detailed R4MDC datapath for N = 64
 # =========================================================================
 def fig_datapath(out):
-    fig, ax = canvas(19.0, 8.3, (-0.4, 31.0), (-0.7, 12.6))
+    fig, ax = canvas(16.52, 7.56, (-0.4, 26.9), (-0.5, 12.0))
     L = [9.6, 7.8, 6.0, 4.2]               # lane y
     names = ["a", "b", "c", "d"]
 
@@ -180,9 +178,9 @@ def fig_datapath(out):
     dot(ax, 1.6, L[3])
     for k in range(3):
         y0, y1 = L[3 - k], L[2 - k]
-        line(ax, [1.6, 1.6], [y0, y0 + 0.45], color=INK2)
+        line(ax, [1.6, 1.6], [y0, y0 + 0.59], color=INK2)
         delay(ax, 1.6, (y0 + y1) / 2, 1.1, 0.62, r"$z^{-16}$", fs=8.6)
-        line(ax, [1.6, 1.6], [y1 - 0.45, y1], color=INK2)
+        line(ax, [1.6, 1.6], [y1 - 0.59, y1], color=INK2)
         dot(ax, 1.6, y1)
     taps = [r"$x[t-48]$", r"$x[t-32]$", r"$x[t-16]$", r"$x[t]$"]
     for q in range(4):
@@ -253,7 +251,6 @@ def fig_datapath(out):
     scaler(x)
     lanes(x + 0.6, x + 0.85)
     bf(x + 0.85, "BF4")
-    s1_start = dc1[1]
     tw1_x = x + 1.9
     x = twiddles(x + 1.9, [r"$W_{64}^{\,4n}$", r"$W_{64}^{\,8n}$", r"$W_{64}^{\,12n}$"])
     s1_end = x
@@ -284,7 +281,7 @@ def fig_datapath(out):
     # ---- control bus
     by = 1.55
     line(ax, [0.6, 26.6], [by, by], color=GRAY, lw=2.2)
-    label(ax, 0.6, by - 0.42, r"cnt $=t$ mod 64", fs=8, color=INK2, ha="left")
+    label(ax, 0.6, by - 0.42, r"phase counters $(t-\mathrm{reference})$ mod 64, preset by reset", fs=8, color=INK2, ha="left")
     for sx in (sw1, sw2):
         line(ax, [sx + 0.675, sx + 0.675], [by, L[3] - 0.65], color=GRAY, lw=0.9, ls=(0, (3, 2)))
         label(ax, sx + 0.675, by + 0.55, r"sel $c$", fs=7.3, color=INK2, bbox=dict(fc="white", ec="none", pad=0.5))
@@ -316,7 +313,6 @@ def fig_units(out):
         block(ax, 1.2, Y[q] - 0.35, 1.25, 0.7, r"$\gg 2$", color="red", fs=9, rounding=0.08)
     label(ax, 1.82, 11.25, "safe scaler\n(÷4, wiring)", fs=7.6)
     # level 1: (a, c) and (b, d)
-    s1 = {0: (Y[0], "+"), 1: (Y[1], "−"), 2: (Y[2], "+"), 3: (Y[3], "−")}
     # map: node 0 = a+c, node 1 = a-c, node 2 = b+d, node 3 = b-d
     node1 = [Y[0], Y[1], Y[2], Y[3]]
     pairs1 = [(0, 2, 0, "+"), (0, 2, 1, "−"), (1, 3, 2, "+"), (1, 3, 3, "−")]
@@ -605,76 +601,64 @@ def fig_timing(out):
     cfg = R4MDCConfig(log4n=2, w=16, t=16)
     n, q = cfg.n, cfg.n // 4
     sch = schedule(cfg, "rtl")
-    fig = plt.figure(figsize=(15.5, 7.2))
-    ax = fig.add_axes([0.11, 0.42, 0.87, 0.53])
-    nfr = 5
-    tmax = nfr * n + sch[-1].o_ref + 2
-    rows = []
-    rows.append(("input samples x[t]", [(f * n, (f + 1) * n, f) for f in range(nfr)], "frame"))
+    fig = plt.figure(figsize=(11.0, 6.3))
+    ax = fig.add_axes([0.2, 0.42, 0.79, 0.52])
+    nfr = 4
+    o = sch[-1].o_ref
+    tmax = nfr * n + 3 * q + 2
+    rows = [("input samples x[t]", [(f * n, (f + 1) * n, f) for f in range(nfr)], "frame"), ("", [], "gap")]
     for st in sch:
         if st.stage > 0:
-            rows.append((f"delay commutator {st.stage} (D={st.d})",
+            rows.append((f"delay commutator {st.stage}, D = {st.d}",
                          [(st.t_ref + f * n, st.t_ref + f * n + q + 3 * st.d + 1, f) for f in range(nfr)], "dc"))
-        rows.append((f"stage {st.stage} butterfly inputs", [(st.b_ref + f * n, st.b_ref + f * n + q, f)
-                                                           for f in range(nfr)], "bf"))
-    o = sch[-1].o_ref
-    rows.append(("FFT output beats (4 bins each)", [(o + f * n, o + f * n + q, f) for f in range(nfr)], "out"))
-    rows.append(("accumulator write", [(o + 2 + f * n, o + 2 + f * n + q, f) for f in range(nfr)], "acc"))
+        rows.append((f"butterfly {st.stage} operands", [(st.b_ref + f * n, st.b_ref + f * n + q, f)
+                                                        for f in range(nfr)], "bf"))
+    rows.append(("FFT output, 4 bins per beat", [(o + f * n, o + f * n + q, f) for f in range(nfr)], "bf"))
+    rows.append(("accumulator write", [(o + 2 + f * n, o + 2 + f * n + q, f) for f in range(nfr)], "bf"))
     for i, (name, spans, kind) in enumerate(rows):
         y = len(rows) - 1 - i
         for (a, b, f) in spans:
-            if a > tmax:
-                continue
-            col = SERIES[f % len(SERIES)]
-            alpha = 0.28 if kind in ("frame", "dc") else 0.95
-            ax.add_patch(plt.Rectangle((a, y - 0.32), min(b, tmax) - a, 0.64, fc=col, ec="white", lw=1.0,
-                                       alpha=alpha))
-            if kind == "frame":
-                ax.text((a + b) / 2, y, f"frame {f}", ha="center", va="center", fontsize=8, color=INK)
-            if kind in ("bf", "out") and b - a >= 3:
-                ax.text((a + b) / 2, y, f"f{f}", ha="center", va="center", fontsize=7.4, color="white",
-                        weight="bold")
-    ax.set_yticks(range(len(rows)))
-    ax.set_yticklabels([r[0] for r in rows][::-1], fontsize=8.6)
+            soft = kind in ("frame", "dc")
+            ax.add_patch(plt.Rectangle((a, y - 0.34), min(b, tmax) - a, 0.68, fc=SERIES[f % len(SERIES)], ec="white", lw=1.0,
+                                       alpha=0.28 if soft else 0.95))
+            ax.text((a + b) / 2, y - 0.02, f"frame {f}" if kind == "frame" else str(f), ha="center", va="center",
+                    fontsize=9.5, color=INK if soft else "white", weight="normal" if soft else "bold")
+    ax.set_yticks([len(rows) - 1 - i for i, r in enumerate(rows) if r[0]])
+    ax.set_yticklabels([r[0] for r in rows if r[0]], fontsize=10)
     ax.set_xlim(0, tmax)
-    ax.set_ylim(-0.7, len(rows) - 0.3)
-    ax.set_xlabel("clock-enabled cycle t", fontsize=9)
+    ax.set_ylim(-0.6, len(rows) - 0.4)
+    ax.set_xticks(range(0, tmax + 1, 8))
+    ax.tick_params(axis="x", labelsize=9)
+    ax.set_xlabel("clock-enabled cycle t", fontsize=10)
     ax.grid(axis="y", visible=False)
     for f in range(nfr + 1):
         ax.axvline(f * n, color="#d0d0d0", lw=0.8, zorder=0)
-    ya = len(rows) - 1.52
-    ax.annotate("", xy=(o, ya), xytext=(0, ya), arrowprops=dict(arrowstyle="<->", color=INK, lw=1.1))
-    ax.text(0.4, ya - 0.22, f"latency N + 4S − 3 = {o} cycles (sample 0 → first output beat)", ha="left",
-            va="top", fontsize=8.2, color=INK)
-    ax.set_title(f"(a) cycle-level schedule of the RTL, N = {n} (S = {cfg.stages}): every unit is busy N/4 of "
-                 "every N cycles; frames stream back to back", loc="left", fontsize=10)
+    ya = len(rows) - 2.0
+    ax.annotate("", xy=(o, ya), xytext=(0, ya), arrowprops=dict(arrowstyle="<->", color=INK, lw=1.2, shrinkA=0, shrinkB=0))
+    ax.plot([o, o], [ya, 1.36], color=INK, lw=0.9, ls=(0, (3, 2)))
+    ax.text(o + 0.6, ya, f"latency N + 4S − 3 = {o} cycles, sample 0 to first FFT beat", ha="left", va="center", fontsize=9.5, color=INK)
+    ax.set_title(f"(a) schedule of the RTL, N = {n}, numbers = frame: every unit works in N/4 of N cycles", loc="left", fontsize=10.5)
 
     # (b) estimate-level
-    ax2 = fig.add_axes([0.11, 0.08, 0.87, 0.2])
+    ax2 = fig.add_axes([0.2, 0.09, 0.79, 0.19])
     k = cfg.k
     for e in range(3):
         for f in range(k):
             fr = e * k + f
-            col = SERIES[e]
-            if f == 0:
-                fc, lab = col, "write"
-            elif f == k - 1:
-                fc, lab = col, "out"
-            else:
-                fc, lab = col, ""
-            ax2.add_patch(plt.Rectangle((fr, 0.15), 0.92, 0.7, fc=fc, ec="white", lw=0.6,
+            ax2.add_patch(plt.Rectangle((fr, 0.15), 0.92, 0.7, fc=SERIES[e], ec="white", lw=0.6,
                                         alpha=1.0 if f in (0, k - 1) else 0.35))
-        ax2.text(e * k + 0.46, 0.02, "write", ha="center", va="top", fontsize=6.8, color=INK2)
-        ax2.text(e * k + k - 0.54, 0.02, "PSD out", ha="center", va="top", fontsize=6.8, color=INK2)
-        ax2.text(e * k + k / 2, 1.2, f"estimate {e}: frames {e * k}–{e * k + k - 1} → PSD of N bins "
-                 f"in N/4 beats", ha="center", fontsize=8.2, color=INK)
+        ax2.text(e * k + 0.05, 0.03, "overwrite", ha="left", va="top", fontsize=9, color=INK2)
+        ax2.text(e * k + k - 0.15, 0.03, "PSD out", ha="right", va="top", fontsize=9, color=INK2)
+        ax2.text(e * k + k / 2, 1.0, f"estimate {e}", ha="center", va="bottom", fontsize=9.5, color=INK)
     ax2.set_xlim(0, 3 * k)
-    ax2.set_ylim(-0.35, 1.6)
-    ax2.set_yticks([])
-    ax2.set_xlabel("FFT frame index (N samples each)", fontsize=9)
+    ax2.set_ylim(-0.38, 1.5)
+    ax2.set_yticks([0.5])
+    ax2.set_yticklabels(["frames"], fontsize=10)
+    ax2.set_xticks(range(0, 3 * k + 1, 8))
+    ax2.tick_params(axis="x", labelsize=9)
+    ax2.set_xlabel("frame index", fontsize=10)
     ax2.grid(False)
-    ax2.set_title("(b) estimate-level schedule (K = N = 16 frames per estimate): dark = first frame "
-                  "(overwrite) and last frame (PSD out); no clear phase, no dead time", loc="left", fontsize=10)
+    ax2.set_title(f"(b) estimates, K = N = {n} frames each: no clear phase, no dead time", loc="left", fontsize=10.5)
     return save(fig, out, "fig06_pipeline_timing")
 
 

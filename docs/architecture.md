@@ -4,7 +4,10 @@ This note describes the microarchitecture implemented in [`rtl/src`](../rtl/src)
 [`hls/src`](../hls/src) and [`python/bartlett_r4mdc/r4mdc_stream.py`](../python/bartlett_r4mdc/r4mdc_stream.py)).
 Figures: [system](figures/fig01_system_overview.svg), [N = 64 datapath](figures/fig02_r4mdc_datapath_n64.svg),
 [arithmetic units](figures/fig03_arithmetic_units.svg), [delay commutator](figures/fig04_delay_commutator.svg),
-[timing](figures/fig06_pipeline_timing.svg).
+[timing](figures/fig06_pipeline_timing.svg). Two companion notes go into detail: the
+[structural description](structural_description.md) (registers, memories, word formats, FPGA primitives) and the
+[functional description](functional_description.md) (a frame number by number, control, operating situations, reading
+the output).
 
 ---
 
@@ -12,7 +15,7 @@ Figures: [system](figures/fig01_system_overview.svg), [N = 64 datapath](figures/
 
 ```
 bartlett_psd_r4mdc                      top: ce = in_valid
-├── r4mdc_fft                           counters, input register, stage chain, output window
+├── r4mdc_fft                           input register, stage chain, output window
 │   ├── r4mdc_stage0                    tapped delay line 3 x N/4, butterfly, twiddles
 │   │   ├── delay_line  x3
 │   │   ├── r4_butterfly                safe scaler (>>>2) + radix-4 butterfly, 1 register stage
@@ -27,7 +30,7 @@ bartlett_psd_r4mdc                      top: ce = in_valid
 | module | file | function |
 |---|---|---|
 | `bartlett_psd_r4mdc` | [bartlett_psd_r4mdc.v](../rtl/src/bartlett_psd_r4mdc.v) | top level, ports, FFT tap |
-| `r4mdc_fft` | [r4mdc_fft.v](../rtl/src/r4mdc_fft.v) | sample counter `cnt = t mod N`, start-up counter, stage chain, `y_valid`/`y_tau` |
+| `r4mdc_fft` | [r4mdc_fft.v](../rtl/src/r4mdc_fft.v) | input register, stage chain, start-up counter, output window `y_valid`/`y_tau` |
 | `r4mdc_stage0` | [r4mdc_stage0.v](../rtl/src/r4mdc_stage0.v) | first stage |
 | `r4mdc_stage` | [r4mdc_stage.v](../rtl/src/r4mdc_stage.v) | stages 1 … S−1 |
 | `delay_commutator` | [delay_commutator.v](../rtl/src/delay_commutator.v) | data reordering between stages |
@@ -94,7 +97,7 @@ gives the right switch state for every group of every frame.
 
 ## 4. Closed-form schedule
 
-Count clock-enabled cycles $t$ from reset (sample $x[t]$ is presented in cycle $t$, and `cnt` = $t \bmod N$).
+Count clock-enabled cycles $t$ from reset (sample $x[t]$ is presented in cycle $t$).
 Pipeline registers: the input register, every butterfly output, two in every multiplier (lane 0 matched by
 $z^{-2}$), and every switch output. Then, for stage $s$ with $D_s = N/4^{s+1}$:
 
@@ -105,14 +108,19 @@ $z^{-2}$), and every switch output. Then, for stage $s$ with $D_s = N/4^{s+1}$:
 | stage output valid | $O_s = B_s + 3$ ($B_s + 1$ in the last stage) | $B_s$ |
 | first FFT output beat | $O = N + 4S - 3$ | $N - 1$ |
 
-and the control signals are pure functions of `cnt`:
+and the control signals are pure functions of $t$:
 
-$$c_s(t) = \Bigl\lfloor \frac{(t - T_s) \bmod N}{D_s} \Bigr\rfloor \bmod 4, \qquad
+```math
+c_s(t) = \Bigl\lfloor \frac{(t - T_s) \bmod N}{D_s} \Bigr\rfloor \bmod 4, \qquad
 n_s(t) = (t - B_s) \bmod D_s, \qquad
-\text{twiddle address } e = n_s \cdot m \cdot 4^s ,$$
+\text{twiddle address } e = n_s \cdot m \cdot 4^s ,
+```
 
-each a subtraction of a constant followed by a bit-field select. The twiddle address is presented in the butterfly
-*input* cycle, so the synchronous ROM output arrives together with the registered butterfly output. Frame $f$ leaves
+each a bit field of $(t - \text{reference}) \bmod N$. Every unit owns this value as a register: a modulo-N phase counter
+that reset presets to minus the reference. The address $3n$ of lane 3 is a counter that advances by three. No adder sits in
+front of the switches and the ROMs, which is what limited the clock of release 1.0.0
+([experiment E8](experiments.md#e8-fpga-resources-and-timing)). The twiddle address is presented in the butterfly *input*
+cycle, so the synchronous ROM output arrives together with the registered butterfly output. Frame $f$ leaves
 the FFT in cycles $[O + fN,\ O + fN + N/4)$ as $N/4$ beats; `y_valid` = (warm-up done) ∧ $((t - O) \bmod N < N/4)$ and
 `y_tau` $= (t - O) \bmod N$. [`python/bartlett_r4mdc/timing.py`](../python/bartlett_r4mdc/timing.py) evaluates these
 expressions, and the RTL test bench checks the measured latency against $O$.
@@ -168,8 +176,10 @@ Each `twiddle_rom` instance is declared with $N$ entries, but its address $n \cd
 low bits and a bounded range, so synthesis keeps only the entries it can read. The HLS kernel stores exactly $D_s$
 entries per multiplier.
 
-Run [`rtl/vivado/synth_artix7.tcl`](../rtl/vivado/synth_artix7.tcl) for device-level numbers (LUT, FF, DSP48,
-BRAM, timing, power) of a given configuration.
+Mapped resources of nine configurations are in the
+[structural description](structural_description.md#6-fpga-primitives). Run
+[`rtl/vivado/synth_artix7.tcl`](../rtl/vivado/synth_artix7.tcl) for a Vivado report (utilisation, timing, power) of a
+given configuration.
 
 ---
 
@@ -188,3 +198,4 @@ BRAM, timing, power) of a given configuration.
 | `W` | 4 … 24 | data word length; the models check $2W + \log_2 N \le 62$ |
 | `T` | 4 … 24 | twiddle word length, ≥ 4 because of the rounding constant $2^{T-2}$ |
 | `TW_FILE` | path | `rtl/mem/tw_N<N>_T<T>.mem` (`python/scripts/gen_twiddles.py --mem N:T`) |
+| `GATE_IDLE` | 0, 1 | 1 stops butterflies and coefficient registers in the 3N/4 cycles without operands; same output ([details](structural_description.md#8-idle-gating-gate_idle)) |
