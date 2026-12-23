@@ -1,0 +1,41 @@
+N,W,T,case,offset_LSB2,random_LSB2,SQNR_dB
+64,8,8,"the design: ÷4 before the adders, truncated",1.16028,0.425448,15.6138
+64,8,8,design + carry-in on output X₀,0.128954,0.425256,20.1793
+64,8,8,"÷4 before the adders, rounded",0.131542,0.424883,20.162
+64,8,8,"÷4 after the adders, truncated",0.288903,0.117557,21.5259
+64,8,8,"÷4 after the adders, rounded",0.0322193,0.117536,25.8622
+64,8,8,"design, but products truncated",1.49419,0.425405,14.784
+64,8,8,"design, but no W⁰ bypass",1.16008,0.425523,15.6142
+64,8,8,no scaling (adders wrap),0.289985,242036,-0.0991732
+64,10,10,"the design: ÷4 before the adders, truncated",1.15981,0.424544,27.6589
+64,10,10,design + carry-in on output X₀,0.128807,0.4246,32.2269
+64,10,10,"÷4 before the adders, rounded",0.129122,0.4246,32.2245
+64,10,10,"÷4 after the adders, truncated",0.289018,0.116922,33.5728
+64,10,10,"÷4 after the adders, rounded",0.0321003,0.116845,37.9271
+64,10,10,"design, but products truncated",1.50324,0.424431,26.8071
+64,10,10,"design, but no W⁰ bypass",1.15974,0.424648,27.6588
+64,10,10,no scaling (adders wrap),3.59972,3.87263e+06,-0.099112
+64,12,12,"the design: ÷4 before the adders, truncated",1.15919,0.424507,39.7032
+64,12,12,design + carry-in on output X₀,0.128319,0.424487,44.2742
+64,12,12,"÷4 before the adders, rounded",0.12904,0.424661,44.2672
+64,12,12,"÷4 after the adders, truncated",0.289105,0.116913,45.6145
+64,12,12,"÷4 after the adders, rounded",0.0320915,0.116972,49.9662
+64,12,12,"design, but products truncated",1.50621,0.424487,38.8428
+64,12,12,"design, but no W⁰ bypass",1.15913,0.424613,39.7031
+64,12,12,no scaling (adders wrap),0,6.1983e+07,-0.0992275
+64,14,14,"the design: ÷4 before the adders, truncated",1.1607,0.424768,51.7383
+64,14,14,design + carry-in on output X₀,0.129158,0.424951,56.3038
+64,14,14,"÷4 before the adders, rounded",0.128735,0.425028,56.3066
+64,14,14,"÷4 after the adders, truncated",0.288903,0.117419,57.6511
+64,14,14,"÷4 after the adders, rounded",0.0321238,0.11734,61.9944
+64,14,14,"design, but products truncated",1.50673,0.424892,50.8806
+64,14,14,"design, but no W⁰ bypass",1.16073,0.424857,51.7379
+64,14,14,no scaling (adders wrap),0,9.91243e+08,-0.0984208
+64,16,16,"the design: ÷4 before the adders, truncated",1.16011,0.425113,63.7808
+64,16,16,design + carry-in on output X₀,0.129245,0.425223,68.3429
+64,16,16,"÷4 before the adders, rounded",0.129148,0.424906,68.3462
+64,16,16,"÷4 after the adders, truncated",0.28897,0.117392,69.6926
+64,16,16,"÷4 after the adders, rounded",0.0321426,0.117347,74.0356
+64,16,16,"design, but products truncated",1.50647,0.425069,62.9227
+64,16,16,"design, but no W⁰ bypass",1.16012,0.425207,63.7806
+64,16,16,no scaling (adders wrap),9382.21,1.58673e+10,-0.0997471

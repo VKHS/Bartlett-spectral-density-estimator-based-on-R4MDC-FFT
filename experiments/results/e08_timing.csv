@@ -1,0 +1,26 @@
+N,W,T,GATE_IDLE,seed,target_MHz,fabric_fmax_MHz,critical_unit,logic_ns,routing_ns,yosys
+16,16,16,0,1,125.0,151.35,stage 0 butterfly adders,2.0,4.6,0.72
+16,16,16,0,2,125.0,165.1,stage 0 butterfly adders,2.1,4.0,0.72
+16,16,16,0,3,125.0,143.53,stage 0 butterfly adders,2.4,4.5,0.72
+16,16,16,0,4,125.0,163.4,stage 0 butterfly adders,2.0,4.1,0.72
+16,16,16,0,5,125.0,152.39,stage 0 butterfly adders,2.0,4.5,0.72
+64,8,8,0,1,125.0,158.96,accumulator,0.6,5.7,0.72
+64,8,8,0,2,125.0,164.99,stage 2 butterfly adders,0.2,5.9,0.72
+64,8,8,0,3,125.0,185.12,stage 2 butterfly adders,1.8,3.6,0.72
+64,8,8,0,4,125.0,179.6,stage 2 butterfly adders,1.8,3.8,0.72
+64,8,8,0,5,125.0,169.32,stage 0 W^0 bypass,2.2,3.7,0.72
+64,12,12,0,1,125.0,156.01,stage 0 tapped delay line,0.2,6.2,0.72
+64,12,12,0,2,125.0,160.9,stage 0 phase counter,2.0,4.2,0.72
+64,12,12,0,3,125.0,157.38,stage 2 butterfly adders,1.9,4.4,0.72
+64,12,12,0,4,125.0,166.03,stage 2 butterfly adders,0.2,5.8,0.72
+64,12,12,0,5,125.0,152.63,stage 1 twiddle address and ROM,2.2,4.4,0.72
+64,16,16,0,1,125.0,157.83,stage 2 butterfly adders,2.4,4.0,0.72
+64,16,16,0,2,125.0,143.35,start-up counter,0.4,6.6,0.72
+64,16,16,0,3,125.0,148.5,stage 0 phase counter,2.1,4.7,0.72
+64,16,16,0,4,125.0,153.63,stage 0 butterfly adders,2.0,4.5,0.72
+64,16,16,0,5,125.0,159.67,stage 2 butterfly adders,2.4,3.9,0.72
+256,16,16,0,1,125.0,140.77,stage 1 butterfly adders,2.0,5.1,0.72
+256,16,16,0,2,125.0,148.63,stage 0 twiddle address and ROM,1.6,5.1,0.72
+256,16,16,0,3,125.0,140.77,stage 1 butterfly adders,2.0,5.1,0.72
+256,16,16,0,4,125.0,115.96,stage 2 twiddle address and ROM,0.4,8.3,0.72
+256,16,16,0,5,125.0,150.04,stage 1 butterfly adders,1.9,4.7,0.72

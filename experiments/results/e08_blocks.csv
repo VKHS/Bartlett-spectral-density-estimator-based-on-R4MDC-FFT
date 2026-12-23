@@ -1,0 +1,100 @@
+N,W,T,GATE_IDLE,block,LUT_logic,LUT_SRL,LUT_RAM,LUT_total,FF,CARRY4,DSP48E1,RAMB18E1,RAMB36E1
+16,16,16,0,"input register, frame counters",5,0,0,5,41,3,0,0,0
+16,16,16,0,stage 0: tapped delay line,0,96,0,96,0,0,0,0,0
+16,16,16,0,stage 0: butterfly,232,0,0,232,128,64,0,0,0
+16,16,16,0,"stage 0: twiddle unit, phase counters",332,0,0,332,304,44,12,0,0
+16,16,16,0,stage 1: delay commutator,128,64,0,192,320,0,0,0,0
+16,16,16,0,stage 1: butterfly,232,0,0,232,128,64,0,0,0
+16,16,16,0,"stage 1: twiddle unit, phase counters",1,0,0,1,4,1,0,0,0
+16,16,16,0,|Y|² + accumulator,279,0,96,375,306,37,8,0,0
+64,8,8,0,"input register, frame counters",5,0,0,5,29,4,0,0,0
+64,8,8,0,stage 0: tapped delay line,0,48,0,48,0,0,0,0,0
+64,8,8,0,stage 0: butterfly,104,0,0,104,64,32,0,0,0
+64,8,8,0,"stage 0: twiddle unit, phase counters",230,0,0,230,186,27,12,0,0
+64,8,8,0,stage 1: delay commutator,64,96,0,160,64,0,0,0,0
+64,8,8,0,stage 1: butterfly,104,0,0,104,64,32,0,0,0
+64,8,8,0,"stage 1: twiddle unit, phase counters",180,0,0,180,170,27,12,0,0
+64,8,8,0,stage 2: delay commutator,64,32,0,96,160,0,0,0,0
+64,8,8,0,stage 2: butterfly,104,0,0,104,64,32,0,0,0
+64,8,8,0,"stage 2: twiddle unit, phase counters",1,0,0,1,4,1,0,0,0
+64,8,8,0,|Y|² + accumulator,159,0,64,223,202,26,8,0,0
+64,10,10,0,"input register, frame counters",5,0,0,5,33,4,0,0,0
+64,10,10,0,stage 0: tapped delay line,0,60,0,60,0,0,0,0,0
+64,10,10,0,stage 0: butterfly,136,0,0,136,80,48,0,0,0
+64,10,10,0,"stage 0: twiddle unit, phase counters",291,0,0,291,230,33,12,0,0
+64,10,10,0,stage 1: delay commutator,80,120,0,200,80,0,0,0,0
+64,10,10,0,stage 1: butterfly,136,0,0,136,80,48,0,0,0
+64,10,10,0,"stage 1: twiddle unit, phase counters",221,0,0,221,205,33,12,0,0
+64,10,10,0,stage 2: delay commutator,80,40,0,120,200,0,0,0,0
+64,10,10,0,stage 2: butterfly,136,0,0,136,80,48,0,0,0
+64,10,10,0,"stage 2: twiddle unit, phase counters",1,0,0,1,4,1,0,0,0
+64,10,10,0,|Y|² + accumulator,191,0,80,271,234,30,8,0,0
+64,12,12,0,"input register, frame counters",5,0,0,5,37,4,0,0,0
+64,12,12,0,stage 0: tapped delay line,0,72,0,72,0,0,0,0,0
+64,12,12,0,stage 0: butterfly,168,0,0,168,96,48,0,0,0
+64,12,12,0,"stage 0: twiddle unit, phase counters",351,0,0,351,275,36,12,0,0
+64,12,12,0,stage 1: delay commutator,96,144,0,240,96,0,0,0,0
+64,12,12,0,stage 1: butterfly,168,0,0,168,96,48,0,0,0
+64,12,12,0,"stage 1: twiddle unit, phase counters",258,0,0,258,239,36,12,0,0
+64,12,12,0,stage 2: delay commutator,96,48,0,144,240,0,0,0,0
+64,12,12,0,stage 2: butterfly,168,0,0,168,96,48,0,0,0
+64,12,12,0,"stage 2: twiddle unit, phase counters",1,0,0,1,4,1,0,0,0
+64,12,12,0,|Y|² + accumulator,223,0,80,303,266,34,8,0,0
+64,14,14,0,"input register, frame counters",5,0,0,5,41,4,0,0,0
+64,14,14,0,stage 0: tapped delay line,0,84,0,84,0,0,0,0,0
+64,14,14,0,stage 0: butterfly,200,0,0,200,112,64,0,0,0
+64,14,14,0,"stage 0: twiddle unit, phase counters",409,0,0,409,319,42,12,0,0
+64,14,14,0,stage 1: delay commutator,112,168,0,280,112,0,0,0,0
+64,14,14,0,stage 1: butterfly,200,0,0,200,112,64,0,0,0
+64,14,14,0,"stage 1: twiddle unit, phase counters",297,0,0,297,274,42,12,0,0
+64,14,14,0,stage 2: delay commutator,112,56,0,168,280,0,0,0,0
+64,14,14,0,stage 2: butterfly,200,0,0,200,112,64,0,0,0
+64,14,14,0,"stage 2: twiddle unit, phase counters",1,0,0,1,4,1,0,0,0
+64,14,14,0,|Y|² + accumulator,255,0,96,351,298,38,8,0,0
+64,16,16,0,"input register, frame counters",5,0,0,5,45,4,0,0,0
+64,16,16,0,stage 0: tapped delay line,0,96,0,96,0,0,0,0,0
+64,16,16,0,stage 0: butterfly,232,0,0,232,128,64,0,0,0
+64,16,16,0,"stage 0: twiddle unit, phase counters",464,0,0,464,363,45,12,0,0
+64,16,16,0,stage 1: delay commutator,128,192,0,320,128,0,0,0,0
+64,16,16,0,stage 1: butterfly,232,0,0,232,128,64,0,0,0
+64,16,16,0,"stage 1: twiddle unit, phase counters",333,0,0,333,308,45,12,0,0
+64,16,16,0,stage 2: delay commutator,128,64,0,192,320,0,0,0,0
+64,16,16,0,stage 2: butterfly,232,0,0,232,128,64,0,0,0
+64,16,16,0,"stage 2: twiddle unit, phase counters",1,0,0,1,4,1,0,0,0
+64,16,16,0,|Y|² + accumulator,287,0,112,399,330,42,8,0,0
+64,18,18,0,"input register, frame counters",6,0,0,6,49,4,0,0,0
+64,18,18,0,stage 0: tapped delay line,0,108,0,108,0,0,0,0,0
+64,18,18,0,stage 0: butterfly,264,0,0,264,144,80,0,0,0
+64,18,18,0,"stage 0: twiddle unit, phase counters",521,0,0,521,407,51,12,0,0
+64,18,18,0,stage 1: delay commutator,144,216,0,360,144,0,0,0,0
+64,18,18,0,stage 1: butterfly,264,0,0,264,144,80,0,0,0
+64,18,18,0,"stage 1: twiddle unit, phase counters",369,0,0,369,338,51,12,0,0
+64,18,18,0,stage 2: delay commutator,144,72,0,216,360,0,0,0,0
+64,18,18,0,stage 2: butterfly,264,0,0,264,144,80,0,0,0
+64,18,18,0,"stage 2: twiddle unit, phase counters",1,0,0,1,4,1,0,0,0
+64,18,18,0,|Y|² + accumulator,319,0,112,431,362,46,8,0,0
+64,16,16,1,"input register, frame counters",5,0,0,5,45,4,0,0,0
+64,16,16,1,stage 0: tapped delay line,0,96,0,96,0,0,0,0,0
+64,16,16,1,stage 0: butterfly,232,0,0,232,128,64,0,0,0
+64,16,16,1,"stage 0: twiddle unit, phase counters",467,0,0,467,365,46,12,0,0
+64,16,16,1,stage 1: delay commutator,128,192,0,320,128,0,0,0,0
+64,16,16,1,stage 1: butterfly,232,0,0,232,128,64,0,0,0
+64,16,16,1,"stage 1: twiddle unit, phase counters",335,0,0,335,310,46,12,0,0
+64,16,16,1,stage 2: delay commutator,128,64,0,192,320,0,0,0,0
+64,16,16,1,stage 2: butterfly,232,0,0,232,128,64,0,0,0
+64,16,16,1,"stage 2: twiddle unit, phase counters",3,0,0,3,10,3,0,0,0
+64,16,16,1,|Y|² + accumulator,287,0,112,399,330,42,8,0,0
+256,16,16,0,"input register, frame counters",6,0,0,6,49,5,0,0,0
+256,16,16,0,stage 0: tapped delay line,0,192,0,192,0,0,0,0,0
+256,16,16,0,stage 0: butterfly,232,0,0,232,128,64,0,0,0
+256,16,16,0,"stage 0: twiddle unit, phase counters",755,0,0,755,369,46,12,0,0
+256,16,16,0,stage 1: delay commutator,128,256,0,384,128,0,0,0,0
+256,16,16,0,stage 1: butterfly,232,0,0,232,128,64,0,0,0
+256,16,16,0,"stage 1: twiddle unit, phase counters",464,0,0,464,371,47,12,0,0
+256,16,16,0,stage 2: delay commutator,128,192,0,320,128,0,0,0,0
+256,16,16,0,stage 2: butterfly,232,0,0,232,128,64,0,0,0
+256,16,16,0,"stage 2: twiddle unit, phase counters",333,0,0,333,308,45,12,0,0
+256,16,16,0,stage 3: delay commutator,128,64,0,192,320,0,0,0,0
+256,16,16,0,stage 3: butterfly,232,0,0,232,128,64,0,0,0
+256,16,16,0,"stage 3: twiddle unit, phase counters",1,0,0,1,4,1,0,0,0
+256,16,16,0,|Y|² + accumulator,299,0,224,523,354,42,8,0,0

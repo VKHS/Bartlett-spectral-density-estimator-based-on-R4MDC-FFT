@@ -1,0 +1,8 @@
+variant,N,W,T,LUT_logic,LUT_SRL,LUT_RAM,LUT_total,FF,CARRY4,DSP48E1,SQNR_gain_dB,gate_level,yosys
+"the design: ÷4 before the adders, truncated",64,16,16,2130,308,112,2550,1794,329,32,0,PASS,0.72
+"÷4 before the adders, rounded",64,16,16,2252,330,112,2694,1822,449,32,4.56536,PASS,0.72
+"÷4 after the adders, truncated",64,16,16,2270,352,112,2734,1850,377,32,5.91178,PASS,0.72
+"÷4 after the adders, rounded",64,16,16,2323,352,112,2787,1850,497,32,10.2548,PASS,0.72
+design + carry-in on output X₀,64,16,16,2127,308,112,2547,1794,329,32,4.56212,PASS,0.72
+"design, one more bit (W = T = 17)",64,17,17,2269,330,112,2711,1902,353,32,6.02353,PASS,0.72
+carry-in and one more bit (W = T = 17),64,17,17,2266,330,112,2708,1902,353,32,10.587,PASS,0.72

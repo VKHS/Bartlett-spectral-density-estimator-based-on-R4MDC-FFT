@@ -1,0 +1,4 @@
+N,W,random_variance_model,random_variance_measured,offset_power_model,offset_power_measured,max_offset_deviation_LSB,total_model,total_measured
+16,16,0.402344,0.402732,0.984375,0.983644,0.00267886,1.38672,1.38638
+64,16,0.425537,0.424953,1.16016,1.16068,0.00539643,1.58569,1.58564
+256,16,0.431381,0.430368,1.22168,1.22074,0.0156268,1.65306,1.6511

@@ -1,0 +1,11 @@
+unit,register_bits,toggles_per_clock,toggles_per_clock_gated,activity_pct,activity_gated_pct,ratio
+input register,32,15.8916,15.8916,49.6613,49.6613,1
+butterfly outputs,384,191.615,48.1191,49.8998,12.531,0.251124
+twiddle ROM outputs,192,89.75,22.4375,46.7448,11.6862,0.25
+products (DSP outputs),768,376.814,94.4268,49.0644,12.2952,0.250592
+rounded products,256,128.583,32.2129,50.2277,12.5832,0.250522
+bypass and lane-0 delays,256,128.062,32.1836,50.024,12.5717,0.251314
+commutator switches,256,128.328,91.9033,50.1282,35.8997,0.716159
+"squares |Re|², |Im|²",256,84.8809,21.1348,33.1566,8.25577,0.248993
+power words |Y|²,128,47.7002,11.8711,37.2658,9.27429,0.248869
+accumulator output registers,152,54.832,54.8193,36.0737,36.0654,0.999768

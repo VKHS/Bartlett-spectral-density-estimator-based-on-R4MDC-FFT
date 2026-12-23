@@ -1,0 +1,1281 @@
+unit,gate_idle,phase,toggles
+input register,0,0,15.8125
+input register,0,1,14.625
+input register,0,2,14.0625
+input register,0,3,16.875
+input register,0,4,14.5625
+input register,0,5,15.125
+input register,0,6,15.6875
+input register,0,7,17.0625
+input register,0,8,16.1875
+input register,0,9,14.875
+input register,0,10,15.6875
+input register,0,11,16.125
+input register,0,12,15.8125
+input register,0,13,16.25
+input register,0,14,15.5
+input register,0,15,15.5
+input register,0,16,15.6875
+input register,0,17,15.9375
+input register,0,18,16.0625
+input register,0,19,15.75
+input register,0,20,17.3125
+input register,0,21,17.25
+input register,0,22,16.5
+input register,0,23,15.75
+input register,0,24,16.375
+input register,0,25,14.6875
+input register,0,26,15.3125
+input register,0,27,16.625
+input register,0,28,16.125
+input register,0,29,17.125
+input register,0,30,15.3125
+input register,0,31,14.625
+input register,0,32,15.625
+input register,0,33,15.25
+input register,0,34,16.5
+input register,0,35,17.0625
+input register,0,36,15.375
+input register,0,37,15.8125
+input register,0,38,16.25
+input register,0,39,15.4375
+input register,0,40,16.9375
+input register,0,41,15.5
+input register,0,42,15.3125
+input register,0,43,16.8125
+input register,0,44,15.6875
+input register,0,45,15.875
+input register,0,46,15.4375
+input register,0,47,15.5
+input register,0,48,15.375
+input register,0,49,15.8125
+input register,0,50,16.9375
+input register,0,51,16.1875
+input register,0,52,15
+input register,0,53,17.125
+input register,0,54,15.6875
+input register,0,55,15.625
+input register,0,56,15.625
+input register,0,57,15.875
+input register,0,58,16.4375
+input register,0,59,15.25
+input register,0,60,16.5625
+input register,0,61,15.625
+input register,0,62,16.4375
+input register,0,63,16.9375
+input register,1,0,15.8125
+input register,1,1,14.625
+input register,1,2,14.0625
+input register,1,3,16.875
+input register,1,4,14.5625
+input register,1,5,15.125
+input register,1,6,15.6875
+input register,1,7,17.0625
+input register,1,8,16.1875
+input register,1,9,14.875
+input register,1,10,15.6875
+input register,1,11,16.125
+input register,1,12,15.8125
+input register,1,13,16.25
+input register,1,14,15.5
+input register,1,15,15.5
+input register,1,16,15.6875
+input register,1,17,15.9375
+input register,1,18,16.0625
+input register,1,19,15.75
+input register,1,20,17.3125
+input register,1,21,17.25
+input register,1,22,16.5
+input register,1,23,15.75
+input register,1,24,16.375
+input register,1,25,14.6875
+input register,1,26,15.3125
+input register,1,27,16.625
+input register,1,28,16.125
+input register,1,29,17.125
+input register,1,30,15.3125
+input register,1,31,14.625
+input register,1,32,15.625
+input register,1,33,15.25
+input register,1,34,16.5
+input register,1,35,17.0625
+input register,1,36,15.375
+input register,1,37,15.8125
+input register,1,38,16.25
+input register,1,39,15.4375
+input register,1,40,16.9375
+input register,1,41,15.5
+input register,1,42,15.3125
+input register,1,43,16.8125
+input register,1,44,15.6875
+input register,1,45,15.875
+input register,1,46,15.4375
+input register,1,47,15.5
+input register,1,48,15.375
+input register,1,49,15.8125
+input register,1,50,16.9375
+input register,1,51,16.1875
+input register,1,52,15
+input register,1,53,17.125
+input register,1,54,15.6875
+input register,1,55,15.625
+input register,1,56,15.625
+input register,1,57,15.875
+input register,1,58,16.4375
+input register,1,59,15.25
+input register,1,60,16.5625
+input register,1,61,15.625
+input register,1,62,16.4375
+input register,1,63,16.9375
+butterfly outputs,0,0,189.812
+butterfly outputs,0,1,192
+butterfly outputs,0,2,191.75
+butterfly outputs,0,3,191.625
+butterfly outputs,0,4,191.125
+butterfly outputs,0,5,194.438
+butterfly outputs,0,6,191.562
+butterfly outputs,0,7,189.25
+butterfly outputs,0,8,190.938
+butterfly outputs,0,9,192.438
+butterfly outputs,0,10,189.812
+butterfly outputs,0,11,185.375
+butterfly outputs,0,12,189.188
+butterfly outputs,0,13,190.875
+butterfly outputs,0,14,195.5
+butterfly outputs,0,15,199.062
+butterfly outputs,0,16,196.062
+butterfly outputs,0,17,191.625
+butterfly outputs,0,18,189.125
+butterfly outputs,0,19,192.625
+butterfly outputs,0,20,187.938
+butterfly outputs,0,21,191.312
+butterfly outputs,0,22,191.125
+butterfly outputs,0,23,189.812
+butterfly outputs,0,24,194.188
+butterfly outputs,0,25,189.938
+butterfly outputs,0,26,192.562
+butterfly outputs,0,27,187.75
+butterfly outputs,0,28,191.688
+butterfly outputs,0,29,192.312
+butterfly outputs,0,30,190.375
+butterfly outputs,0,31,195.5
+butterfly outputs,0,32,193.312
+butterfly outputs,0,33,191.062
+butterfly outputs,0,34,189.812
+butterfly outputs,0,35,191.688
+butterfly outputs,0,36,197.188
+butterfly outputs,0,37,193.5
+butterfly outputs,0,38,192.562
+butterfly outputs,0,39,188.812
+butterfly outputs,0,40,191.562
+butterfly outputs,0,41,193.875
+butterfly outputs,0,42,189.938
+butterfly outputs,0,43,192.75
+butterfly outputs,0,44,190.25
+butterfly outputs,0,45,190.312
+butterfly outputs,0,46,184.75
+butterfly outputs,0,47,192.25
+butterfly outputs,0,48,189.875
+butterfly outputs,0,49,186.5
+butterfly outputs,0,50,192.188
+butterfly outputs,0,51,190.125
+butterfly outputs,0,52,196.5
+butterfly outputs,0,53,195.375
+butterfly outputs,0,54,192.188
+butterfly outputs,0,55,191.312
+butterfly outputs,0,56,192.688
+butterfly outputs,0,57,190.688
+butterfly outputs,0,58,191.312
+butterfly outputs,0,59,191.812
+butterfly outputs,0,60,192.312
+butterfly outputs,0,61,194.875
+butterfly outputs,0,62,188.562
+butterfly outputs,0,63,194.75
+butterfly outputs,1,0,64.5625
+butterfly outputs,1,1,66.25
+butterfly outputs,1,2,63.6875
+butterfly outputs,1,3,64.1875
+butterfly outputs,1,4,64.1875
+butterfly outputs,1,5,63.3125
+butterfly outputs,1,6,65.875
+butterfly outputs,1,7,63.875
+butterfly outputs,1,8,131.125
+butterfly outputs,1,9,127.062
+butterfly outputs,1,10,125.75
+butterfly outputs,1,11,124.188
+butterfly outputs,1,12,126.25
+butterfly outputs,1,13,127.438
+butterfly outputs,1,14,130.562
+butterfly outputs,1,15,134.562
+butterfly outputs,1,16,130.5
+butterfly outputs,1,17,64.125
+butterfly outputs,1,18,62.875
+butterfly outputs,1,19,63.625
+butterfly outputs,1,20,61.875
+butterfly outputs,1,21,66.0625
+butterfly outputs,1,22,64.1875
+butterfly outputs,1,23,65.5625
+butterfly outputs,1,24,0
+butterfly outputs,1,25,0
+butterfly outputs,1,26,0
+butterfly outputs,1,27,0
+butterfly outputs,1,28,0
+butterfly outputs,1,29,0
+butterfly outputs,1,30,0
+butterfly outputs,1,31,0
+butterfly outputs,1,32,0
+butterfly outputs,1,33,0
+butterfly outputs,1,34,0
+butterfly outputs,1,35,0
+butterfly outputs,1,36,0
+butterfly outputs,1,37,0
+butterfly outputs,1,38,0
+butterfly outputs,1,39,0
+butterfly outputs,1,40,0
+butterfly outputs,1,41,0
+butterfly outputs,1,42,0
+butterfly outputs,1,43,0
+butterfly outputs,1,44,0
+butterfly outputs,1,45,0
+butterfly outputs,1,46,0
+butterfly outputs,1,47,0
+butterfly outputs,1,48,0
+butterfly outputs,1,49,62.625
+butterfly outputs,1,50,64
+butterfly outputs,1,51,63.625
+butterfly outputs,1,52,64.5625
+butterfly outputs,1,53,63.0625
+butterfly outputs,1,54,63.1875
+butterfly outputs,1,55,63.875
+butterfly outputs,1,56,62.1875
+butterfly outputs,1,57,64.9375
+butterfly outputs,1,58,61.1875
+butterfly outputs,1,59,65.3125
+butterfly outputs,1,60,64.625
+butterfly outputs,1,61,64.6875
+butterfly outputs,1,62,61.875
+butterfly outputs,1,63,68.1875
+twiddle ROM outputs,0,0,79
+twiddle ROM outputs,0,1,103
+twiddle ROM outputs,0,2,93
+twiddle ROM outputs,0,3,74
+twiddle ROM outputs,0,4,103
+twiddle ROM outputs,0,5,92
+twiddle ROM outputs,0,6,89
+twiddle ROM outputs,0,7,87
+twiddle ROM outputs,0,8,83
+twiddle ROM outputs,0,9,93
+twiddle ROM outputs,0,10,96
+twiddle ROM outputs,0,11,76
+twiddle ROM outputs,0,12,95
+twiddle ROM outputs,0,13,88
+twiddle ROM outputs,0,14,91
+twiddle ROM outputs,0,15,94
+twiddle ROM outputs,0,16,79
+twiddle ROM outputs,0,17,103
+twiddle ROM outputs,0,18,93
+twiddle ROM outputs,0,19,74
+twiddle ROM outputs,0,20,103
+twiddle ROM outputs,0,21,92
+twiddle ROM outputs,0,22,89
+twiddle ROM outputs,0,23,87
+twiddle ROM outputs,0,24,83
+twiddle ROM outputs,0,25,93
+twiddle ROM outputs,0,26,96
+twiddle ROM outputs,0,27,76
+twiddle ROM outputs,0,28,95
+twiddle ROM outputs,0,29,88
+twiddle ROM outputs,0,30,91
+twiddle ROM outputs,0,31,94
+twiddle ROM outputs,0,32,79
+twiddle ROM outputs,0,33,103
+twiddle ROM outputs,0,34,93
+twiddle ROM outputs,0,35,74
+twiddle ROM outputs,0,36,103
+twiddle ROM outputs,0,37,92
+twiddle ROM outputs,0,38,89
+twiddle ROM outputs,0,39,87
+twiddle ROM outputs,0,40,83
+twiddle ROM outputs,0,41,93
+twiddle ROM outputs,0,42,96
+twiddle ROM outputs,0,43,76
+twiddle ROM outputs,0,44,95
+twiddle ROM outputs,0,45,88
+twiddle ROM outputs,0,46,91
+twiddle ROM outputs,0,47,94
+twiddle ROM outputs,0,48,79
+twiddle ROM outputs,0,49,103
+twiddle ROM outputs,0,50,93
+twiddle ROM outputs,0,51,74
+twiddle ROM outputs,0,52,103
+twiddle ROM outputs,0,53,92
+twiddle ROM outputs,0,54,89
+twiddle ROM outputs,0,55,87
+twiddle ROM outputs,0,56,83
+twiddle ROM outputs,0,57,93
+twiddle ROM outputs,0,58,96
+twiddle ROM outputs,0,59,76
+twiddle ROM outputs,0,60,95
+twiddle ROM outputs,0,61,88
+twiddle ROM outputs,0,62,91
+twiddle ROM outputs,0,63,94
+twiddle ROM outputs,1,0,34
+twiddle ROM outputs,1,1,49
+twiddle ROM outputs,1,2,50
+twiddle ROM outputs,1,3,40
+twiddle ROM outputs,1,4,45
+twiddle ROM outputs,1,5,49
+twiddle ROM outputs,1,6,50
+twiddle ROM outputs,1,7,40
+twiddle ROM outputs,1,8,45
+twiddle ROM outputs,1,9,49
+twiddle ROM outputs,1,10,50
+twiddle ROM outputs,1,11,40
+twiddle ROM outputs,1,12,45
+twiddle ROM outputs,1,13,49
+twiddle ROM outputs,1,14,50
+twiddle ROM outputs,1,15,40
+twiddle ROM outputs,1,16,45
+twiddle ROM outputs,1,17,0
+twiddle ROM outputs,1,18,0
+twiddle ROM outputs,1,19,0
+twiddle ROM outputs,1,20,0
+twiddle ROM outputs,1,21,0
+twiddle ROM outputs,1,22,0
+twiddle ROM outputs,1,23,0
+twiddle ROM outputs,1,24,0
+twiddle ROM outputs,1,25,0
+twiddle ROM outputs,1,26,0
+twiddle ROM outputs,1,27,0
+twiddle ROM outputs,1,28,0
+twiddle ROM outputs,1,29,0
+twiddle ROM outputs,1,30,0
+twiddle ROM outputs,1,31,0
+twiddle ROM outputs,1,32,0
+twiddle ROM outputs,1,33,0
+twiddle ROM outputs,1,34,0
+twiddle ROM outputs,1,35,0
+twiddle ROM outputs,1,36,0
+twiddle ROM outputs,1,37,0
+twiddle ROM outputs,1,38,0
+twiddle ROM outputs,1,39,0
+twiddle ROM outputs,1,40,0
+twiddle ROM outputs,1,41,0
+twiddle ROM outputs,1,42,0
+twiddle ROM outputs,1,43,0
+twiddle ROM outputs,1,44,0
+twiddle ROM outputs,1,45,0
+twiddle ROM outputs,1,46,0
+twiddle ROM outputs,1,47,0
+twiddle ROM outputs,1,48,0
+twiddle ROM outputs,1,49,54
+twiddle ROM outputs,1,50,43
+twiddle ROM outputs,1,51,34
+twiddle ROM outputs,1,52,58
+twiddle ROM outputs,1,53,43
+twiddle ROM outputs,1,54,39
+twiddle ROM outputs,1,55,47
+twiddle ROM outputs,1,56,38
+twiddle ROM outputs,1,57,44
+twiddle ROM outputs,1,58,46
+twiddle ROM outputs,1,59,36
+twiddle ROM outputs,1,60,50
+twiddle ROM outputs,1,61,39
+twiddle ROM outputs,1,62,41
+twiddle ROM outputs,1,63,54
+products (DSP outputs),0,0,376.5
+products (DSP outputs),0,1,380.125
+products (DSP outputs),0,2,381.062
+products (DSP outputs),0,3,378.438
+products (DSP outputs),0,4,385.875
+products (DSP outputs),0,5,380.312
+products (DSP outputs),0,6,377.875
+products (DSP outputs),0,7,373.062
+products (DSP outputs),0,8,386.188
+products (DSP outputs),0,9,379.438
+products (DSP outputs),0,10,383.312
+products (DSP outputs),0,11,385.438
+products (DSP outputs),0,12,371.812
+products (DSP outputs),0,13,379.25
+products (DSP outputs),0,14,378.312
+products (DSP outputs),0,15,375.562
+products (DSP outputs),0,16,371.812
+products (DSP outputs),0,17,388.438
+products (DSP outputs),0,18,375.5
+products (DSP outputs),0,19,375.875
+products (DSP outputs),0,20,368.75
+products (DSP outputs),0,21,369.938
+products (DSP outputs),0,22,373.5
+products (DSP outputs),0,23,373.938
+products (DSP outputs),0,24,368.25
+products (DSP outputs),0,25,369.625
+products (DSP outputs),0,26,385.125
+products (DSP outputs),0,27,375.688
+products (DSP outputs),0,28,375.562
+products (DSP outputs),0,29,371.562
+products (DSP outputs),0,30,367.438
+products (DSP outputs),0,31,366.562
+products (DSP outputs),0,32,380.188
+products (DSP outputs),0,33,381.375
+products (DSP outputs),0,34,384.188
+products (DSP outputs),0,35,368.938
+products (DSP outputs),0,36,378.375
+products (DSP outputs),0,37,374.125
+products (DSP outputs),0,38,377.938
+products (DSP outputs),0,39,379.188
+products (DSP outputs),0,40,379.75
+products (DSP outputs),0,41,378.25
+products (DSP outputs),0,42,385.438
+products (DSP outputs),0,43,376.562
+products (DSP outputs),0,44,378.562
+products (DSP outputs),0,45,371.375
+products (DSP outputs),0,46,381.75
+products (DSP outputs),0,47,371.625
+products (DSP outputs),0,48,378.188
+products (DSP outputs),0,49,379.062
+products (DSP outputs),0,50,383.5
+products (DSP outputs),0,51,377.5
+products (DSP outputs),0,52,375.312
+products (DSP outputs),0,53,381.062
+products (DSP outputs),0,54,373.938
+products (DSP outputs),0,55,378.375
+products (DSP outputs),0,56,370
+products (DSP outputs),0,57,375.312
+products (DSP outputs),0,58,378.188
+products (DSP outputs),0,59,372.5
+products (DSP outputs),0,60,374.812
+products (DSP outputs),0,61,374.562
+products (DSP outputs),0,62,370.938
+products (DSP outputs),0,63,375.125
+products (DSP outputs),1,0,192.125
+products (DSP outputs),1,1,196.5
+products (DSP outputs),1,2,183.312
+products (DSP outputs),1,3,188.688
+products (DSP outputs),1,4,190.438
+products (DSP outputs),1,5,187.438
+products (DSP outputs),1,6,191.438
+products (DSP outputs),1,7,184.812
+products (DSP outputs),1,8,190.188
+products (DSP outputs),1,9,188.188
+products (DSP outputs),1,10,190.188
+products (DSP outputs),1,11,189.062
+products (DSP outputs),1,12,182.938
+products (DSP outputs),1,13,185.312
+products (DSP outputs),1,14,191.062
+products (DSP outputs),1,15,189.062
+products (DSP outputs),1,16,180.875
+products (DSP outputs),1,17,189.312
+products (DSP outputs),1,18,0
+products (DSP outputs),1,19,0
+products (DSP outputs),1,20,0
+products (DSP outputs),1,21,0
+products (DSP outputs),1,22,0
+products (DSP outputs),1,23,0
+products (DSP outputs),1,24,0
+products (DSP outputs),1,25,0
+products (DSP outputs),1,26,0
+products (DSP outputs),1,27,0
+products (DSP outputs),1,28,0
+products (DSP outputs),1,29,0
+products (DSP outputs),1,30,0
+products (DSP outputs),1,31,0
+products (DSP outputs),1,32,0
+products (DSP outputs),1,33,0
+products (DSP outputs),1,34,0
+products (DSP outputs),1,35,0
+products (DSP outputs),1,36,0
+products (DSP outputs),1,37,0
+products (DSP outputs),1,38,0
+products (DSP outputs),1,39,0
+products (DSP outputs),1,40,0
+products (DSP outputs),1,41,0
+products (DSP outputs),1,42,0
+products (DSP outputs),1,43,0
+products (DSP outputs),1,44,0
+products (DSP outputs),1,45,0
+products (DSP outputs),1,46,0
+products (DSP outputs),1,47,0
+products (DSP outputs),1,48,0
+products (DSP outputs),1,49,0
+products (DSP outputs),1,50,194.375
+products (DSP outputs),1,51,188.125
+products (DSP outputs),1,52,190.75
+products (DSP outputs),1,53,190.875
+products (DSP outputs),1,54,186.25
+products (DSP outputs),1,55,192.438
+products (DSP outputs),1,56,190
+products (DSP outputs),1,57,185.812
+products (DSP outputs),1,58,190.875
+products (DSP outputs),1,59,184.625
+products (DSP outputs),1,60,192.125
+products (DSP outputs),1,61,190.062
+products (DSP outputs),1,62,189.438
+products (DSP outputs),1,63,186.625
+rounded products,0,0,126.125
+rounded products,0,1,132.875
+rounded products,0,2,128.938
+rounded products,0,3,129.25
+rounded products,0,4,130.375
+rounded products,0,5,129.312
+rounded products,0,6,127.25
+rounded products,0,7,129.5
+rounded products,0,8,128.312
+rounded products,0,9,125.5
+rounded products,0,10,125.688
+rounded products,0,11,129.312
+rounded products,0,12,128.625
+rounded products,0,13,122.625
+rounded products,0,14,132.188
+rounded products,0,15,127.75
+rounded products,0,16,129.688
+rounded products,0,17,132
+rounded products,0,18,128.25
+rounded products,0,19,128
+rounded products,0,20,128
+rounded products,0,21,130.25
+rounded products,0,22,131.688
+rounded products,0,23,129.125
+rounded products,0,24,128.062
+rounded products,0,25,127.812
+rounded products,0,26,125.75
+rounded products,0,27,128.938
+rounded products,0,28,127.938
+rounded products,0,29,126.125
+rounded products,0,30,132.375
+rounded products,0,31,127.375
+rounded products,0,32,125.75
+rounded products,0,33,130.562
+rounded products,0,34,128.438
+rounded products,0,35,130.562
+rounded products,0,36,128.375
+rounded products,0,37,128.062
+rounded products,0,38,133.125
+rounded products,0,39,128.562
+rounded products,0,40,128.812
+rounded products,0,41,127.188
+rounded products,0,42,127.875
+rounded products,0,43,130.625
+rounded products,0,44,126.625
+rounded products,0,45,127.688
+rounded products,0,46,130.188
+rounded products,0,47,132.875
+rounded products,0,48,123.562
+rounded products,0,49,128.125
+rounded products,0,50,130.562
+rounded products,0,51,129.938
+rounded products,0,52,128.312
+rounded products,0,53,130.188
+rounded products,0,54,132.312
+rounded products,0,55,131.25
+rounded products,0,56,125.125
+rounded products,0,57,126.188
+rounded products,0,58,128
+rounded products,0,59,128.562
+rounded products,0,60,125.438
+rounded products,0,61,128.562
+rounded products,0,62,128.75
+rounded products,0,63,124.125
+rounded products,1,0,63.9375
+rounded products,1,1,69.0625
+rounded products,1,2,63.0625
+rounded products,1,3,64.625
+rounded products,1,4,64.1875
+rounded products,1,5,64.75
+rounded products,1,6,61.9375
+rounded products,1,7,65.625
+rounded products,1,8,65.4375
+rounded products,1,9,63.5
+rounded products,1,10,63.5625
+rounded products,1,11,61.9375
+rounded products,1,12,64.875
+rounded products,1,13,60.8125
+rounded products,1,14,67.375
+rounded products,1,15,63.9375
+rounded products,1,16,64.125
+rounded products,1,17,64.4375
+rounded products,1,18,65.3125
+rounded products,1,19,0
+rounded products,1,20,0
+rounded products,1,21,0
+rounded products,1,22,0
+rounded products,1,23,0
+rounded products,1,24,0
+rounded products,1,25,0
+rounded products,1,26,0
+rounded products,1,27,0
+rounded products,1,28,0
+rounded products,1,29,0
+rounded products,1,30,0
+rounded products,1,31,0
+rounded products,1,32,0
+rounded products,1,33,0
+rounded products,1,34,0
+rounded products,1,35,0
+rounded products,1,36,0
+rounded products,1,37,0
+rounded products,1,38,0
+rounded products,1,39,0
+rounded products,1,40,0
+rounded products,1,41,0
+rounded products,1,42,0
+rounded products,1,43,0
+rounded products,1,44,0
+rounded products,1,45,0
+rounded products,1,46,0
+rounded products,1,47,0
+rounded products,1,48,0
+rounded products,1,49,0
+rounded products,1,50,0
+rounded products,1,51,63.875
+rounded products,1,52,65.125
+rounded products,1,53,64.25
+rounded products,1,54,67.0625
+rounded products,1,55,66.375
+rounded products,1,56,63.5625
+rounded products,1,57,63.8125
+rounded products,1,58,63
+rounded products,1,59,65.25
+rounded products,1,60,62.9375
+rounded products,1,61,64.875
+rounded products,1,62,64.9375
+rounded products,1,63,64.0625
+bypass and lane-0 delays,0,0,132.438
+bypass and lane-0 delays,0,1,129.188
+bypass and lane-0 delays,0,2,126.188
+bypass and lane-0 delays,0,3,129.938
+bypass and lane-0 delays,0,4,127.812
+bypass and lane-0 delays,0,5,127.25
+bypass and lane-0 delays,0,6,127.438
+bypass and lane-0 delays,0,7,129.062
+bypass and lane-0 delays,0,8,126.938
+bypass and lane-0 delays,0,9,127
+bypass and lane-0 delays,0,10,128.312
+bypass and lane-0 delays,0,11,126.312
+bypass and lane-0 delays,0,12,123.25
+bypass and lane-0 delays,0,13,130
+bypass and lane-0 delays,0,14,128.188
+bypass and lane-0 delays,0,15,131.938
+bypass and lane-0 delays,0,16,131.562
+bypass and lane-0 delays,0,17,132
+bypass and lane-0 delays,0,18,127.5
+bypass and lane-0 delays,0,19,126.25
+bypass and lane-0 delays,0,20,129
+bypass and lane-0 delays,0,21,126.062
+bypass and lane-0 delays,0,22,125.25
+bypass and lane-0 delays,0,23,126.938
+bypass and lane-0 delays,0,24,124.25
+bypass and lane-0 delays,0,25,129.875
+bypass and lane-0 delays,0,26,128.188
+bypass and lane-0 delays,0,27,129.875
+bypass and lane-0 delays,0,28,127.312
+bypass and lane-0 delays,0,29,128.75
+bypass and lane-0 delays,0,30,128.812
+bypass and lane-0 delays,0,31,128.125
+bypass and lane-0 delays,0,32,129.875
+bypass and lane-0 delays,0,33,128.938
+bypass and lane-0 delays,0,34,126.5
+bypass and lane-0 delays,0,35,126.5
+bypass and lane-0 delays,0,36,129.25
+bypass and lane-0 delays,0,37,130.312
+bypass and lane-0 delays,0,38,127.062
+bypass and lane-0 delays,0,39,127.5
+bypass and lane-0 delays,0,40,128.688
+bypass and lane-0 delays,0,41,128.688
+bypass and lane-0 delays,0,42,129.75
+bypass and lane-0 delays,0,43,127.25
+bypass and lane-0 delays,0,44,128.438
+bypass and lane-0 delays,0,45,129
+bypass and lane-0 delays,0,46,131.438
+bypass and lane-0 delays,0,47,123.125
+bypass and lane-0 delays,0,48,130.062
+bypass and lane-0 delays,0,49,128.188
+bypass and lane-0 delays,0,50,121.438
+bypass and lane-0 delays,0,51,128.062
+bypass and lane-0 delays,0,52,126.562
+bypass and lane-0 delays,0,53,130.312
+bypass and lane-0 delays,0,54,130.312
+bypass and lane-0 delays,0,55,125.312
+bypass and lane-0 delays,0,56,128.562
+bypass and lane-0 delays,0,57,127.812
+bypass and lane-0 delays,0,58,129.25
+bypass and lane-0 delays,0,59,126.312
+bypass and lane-0 delays,0,60,127.75
+bypass and lane-0 delays,0,61,127.062
+bypass and lane-0 delays,0,62,129.75
+bypass and lane-0 delays,0,63,125.875
+bypass and lane-0 delays,1,0,68.75
+bypass and lane-0 delays,1,1,64.5625
+bypass and lane-0 delays,1,2,66.25
+bypass and lane-0 delays,1,3,63.6875
+bypass and lane-0 delays,1,4,64.1875
+bypass and lane-0 delays,1,5,64.1875
+bypass and lane-0 delays,1,6,63.3125
+bypass and lane-0 delays,1,7,65.875
+bypass and lane-0 delays,1,8,63.875
+bypass and lane-0 delays,1,9,65.75
+bypass and lane-0 delays,1,10,62.9375
+bypass and lane-0 delays,1,11,62.25
+bypass and lane-0 delays,1,12,62.0625
+bypass and lane-0 delays,1,13,67.0625
+bypass and lane-0 delays,1,14,64.75
+bypass and lane-0 delays,1,15,67
+bypass and lane-0 delays,1,16,67.0625
+bypass and lane-0 delays,1,17,66.4375
+bypass and lane-0 delays,1,18,0
+bypass and lane-0 delays,1,19,0
+bypass and lane-0 delays,1,20,0
+bypass and lane-0 delays,1,21,0
+bypass and lane-0 delays,1,22,0
+bypass and lane-0 delays,1,23,0
+bypass and lane-0 delays,1,24,0
+bypass and lane-0 delays,1,25,0
+bypass and lane-0 delays,1,26,0
+bypass and lane-0 delays,1,27,0
+bypass and lane-0 delays,1,28,0
+bypass and lane-0 delays,1,29,0
+bypass and lane-0 delays,1,30,0
+bypass and lane-0 delays,1,31,0
+bypass and lane-0 delays,1,32,0
+bypass and lane-0 delays,1,33,0
+bypass and lane-0 delays,1,34,0
+bypass and lane-0 delays,1,35,0
+bypass and lane-0 delays,1,36,0
+bypass and lane-0 delays,1,37,0
+bypass and lane-0 delays,1,38,0
+bypass and lane-0 delays,1,39,0
+bypass and lane-0 delays,1,40,0
+bypass and lane-0 delays,1,41,0
+bypass and lane-0 delays,1,42,0
+bypass and lane-0 delays,1,43,0
+bypass and lane-0 delays,1,44,0
+bypass and lane-0 delays,1,45,0
+bypass and lane-0 delays,1,46,0
+bypass and lane-0 delays,1,47,0
+bypass and lane-0 delays,1,48,0
+bypass and lane-0 delays,1,49,0
+bypass and lane-0 delays,1,50,62.625
+bypass and lane-0 delays,1,51,64
+bypass and lane-0 delays,1,52,63.625
+bypass and lane-0 delays,1,53,64.5625
+bypass and lane-0 delays,1,54,63.0625
+bypass and lane-0 delays,1,55,63.1875
+bypass and lane-0 delays,1,56,63.875
+bypass and lane-0 delays,1,57,62.1875
+bypass and lane-0 delays,1,58,64.9375
+bypass and lane-0 delays,1,59,61.1875
+bypass and lane-0 delays,1,60,65.3125
+bypass and lane-0 delays,1,61,64.625
+bypass and lane-0 delays,1,62,64.6875
+bypass and lane-0 delays,1,63,61.875
+commutator switches,0,0,126.75
+commutator switches,0,1,128.5
+commutator switches,0,2,129.188
+commutator switches,0,3,127.812
+commutator switches,0,4,127.438
+commutator switches,0,5,130.062
+commutator switches,0,6,125.375
+commutator switches,0,7,128
+commutator switches,0,8,122.812
+commutator switches,0,9,129.875
+commutator switches,0,10,129.062
+commutator switches,0,11,129.25
+commutator switches,0,12,130.062
+commutator switches,0,13,131.375
+commutator switches,0,14,127.938
+commutator switches,0,15,130.125
+commutator switches,0,16,132.062
+commutator switches,0,17,127.312
+commutator switches,0,18,130.5
+commutator switches,0,19,127
+commutator switches,0,20,124.562
+commutator switches,0,21,128.875
+commutator switches,0,22,126.5
+commutator switches,0,23,131.062
+commutator switches,0,24,127.25
+commutator switches,0,25,128.25
+commutator switches,0,26,128.438
+commutator switches,0,27,125.938
+commutator switches,0,28,125.438
+commutator switches,0,29,132.062
+commutator switches,0,30,130.75
+commutator switches,0,31,129.812
+commutator switches,0,32,127.188
+commutator switches,0,33,128.5
+commutator switches,0,34,125.875
+commutator switches,0,35,125.875
+commutator switches,0,36,125.688
+commutator switches,0,37,125.188
+commutator switches,0,38,125.75
+commutator switches,0,39,131.375
+commutator switches,0,40,128.438
+commutator switches,0,41,123.812
+commutator switches,0,42,128.438
+commutator switches,0,43,131.812
+commutator switches,0,44,131.562
+commutator switches,0,45,127.188
+commutator switches,0,46,130.312
+commutator switches,0,47,130.062
+commutator switches,0,48,133.938
+commutator switches,0,49,127.375
+commutator switches,0,50,129.938
+commutator switches,0,51,126.312
+commutator switches,0,52,130.438
+commutator switches,0,53,129.188
+commutator switches,0,54,126.25
+commutator switches,0,55,128.688
+commutator switches,0,56,127.062
+commutator switches,0,57,128.312
+commutator switches,0,58,128.938
+commutator switches,0,59,130.938
+commutator switches,0,60,125.875
+commutator switches,0,61,125.188
+commutator switches,0,62,129.812
+commutator switches,0,63,128.25
+commutator switches,1,0,127.938
+commutator switches,1,1,129.75
+commutator switches,1,2,129.062
+commutator switches,1,3,129
+commutator switches,1,4,127.188
+commutator switches,1,5,112.062
+commutator switches,1,6,111.938
+commutator switches,1,7,111.25
+commutator switches,1,8,122.125
+commutator switches,1,9,98
+commutator switches,1,10,97.6875
+commutator switches,1,11,97.5
+commutator switches,1,12,130.125
+commutator switches,1,13,83.375
+commutator switches,1,14,81.125
+commutator switches,1,15,82.3125
+commutator switches,1,16,129.75
+commutator switches,1,17,62.4375
+commutator switches,1,18,66.375
+commutator switches,1,19,62.625
+commutator switches,1,20,126.812
+commutator switches,1,21,64.1875
+commutator switches,1,22,63.1875
+commutator switches,1,23,63.75
+commutator switches,1,24,127.25
+commutator switches,1,25,63.75
+commutator switches,1,26,63.75
+commutator switches,1,27,63.75
+commutator switches,1,28,127.25
+commutator switches,1,29,63.75
+commutator switches,1,30,63.75
+commutator switches,1,31,63.75
+commutator switches,1,32,127.25
+commutator switches,1,33,63.75
+commutator switches,1,34,63.75
+commutator switches,1,35,63.75
+commutator switches,1,36,127.25
+commutator switches,1,37,63.75
+commutator switches,1,38,63.75
+commutator switches,1,39,63.75
+commutator switches,1,40,127.25
+commutator switches,1,41,63.75
+commutator switches,1,42,63.75
+commutator switches,1,43,63.75
+commutator switches,1,44,127.25
+commutator switches,1,45,63.75
+commutator switches,1,46,63.75
+commutator switches,1,47,63.75
+commutator switches,1,48,127.25
+commutator switches,1,49,63.75
+commutator switches,1,50,63.75
+commutator switches,1,51,63.75
+commutator switches,1,52,127.438
+commutator switches,1,53,79.625
+commutator switches,1,54,78.375
+commutator switches,1,55,79
+commutator switches,1,56,125.688
+commutator switches,1,57,96.3125
+commutator switches,1,58,97.625
+commutator switches,1,59,96.625
+commutator switches,1,60,127
+commutator switches,1,61,111.75
+commutator switches,1,62,111.5
+commutator switches,1,63,111.812
+"squares |Re|², |Im|²",0,0,85.1875
+"squares |Re|², |Im|²",0,1,84.875
+"squares |Re|², |Im|²",0,2,84.3125
+"squares |Re|², |Im|²",0,3,83.1875
+"squares |Re|², |Im|²",0,4,84.3125
+"squares |Re|², |Im|²",0,5,81.625
+"squares |Re|², |Im|²",0,6,83.1875
+"squares |Re|², |Im|²",0,7,84.5625
+"squares |Re|², |Im|²",0,8,84.75
+"squares |Re|², |Im|²",0,9,83.125
+"squares |Re|², |Im|²",0,10,87.125
+"squares |Re|², |Im|²",0,11,83.1875
+"squares |Re|², |Im|²",0,12,83.5
+"squares |Re|², |Im|²",0,13,83.6875
+"squares |Re|², |Im|²",0,14,85.25
+"squares |Re|², |Im|²",0,15,86.375
+"squares |Re|², |Im|²",0,16,83.625
+"squares |Re|², |Im|²",0,17,83.3125
+"squares |Re|², |Im|²",0,18,84.3125
+"squares |Re|², |Im|²",0,19,82.1875
+"squares |Re|², |Im|²",0,20,86.8125
+"squares |Re|², |Im|²",0,21,87.125
+"squares |Re|², |Im|²",0,22,84.25
+"squares |Re|², |Im|²",0,23,82.75
+"squares |Re|², |Im|²",0,24,84.625
+"squares |Re|², |Im|²",0,25,87.4375
+"squares |Re|², |Im|²",0,26,85.375
+"squares |Re|², |Im|²",0,27,85.5
+"squares |Re|², |Im|²",0,28,85.375
+"squares |Re|², |Im|²",0,29,84.25
+"squares |Re|², |Im|²",0,30,84.875
+"squares |Re|², |Im|²",0,31,85.75
+"squares |Re|², |Im|²",0,32,85.1875
+"squares |Re|², |Im|²",0,33,84.5
+"squares |Re|², |Im|²",0,34,84.1875
+"squares |Re|², |Im|²",0,35,84.875
+"squares |Re|², |Im|²",0,36,88.1875
+"squares |Re|², |Im|²",0,37,88.1875
+"squares |Re|², |Im|²",0,38,85.6875
+"squares |Re|², |Im|²",0,39,82.9375
+"squares |Re|², |Im|²",0,40,86.25
+"squares |Re|², |Im|²",0,41,84.375
+"squares |Re|², |Im|²",0,42,90.625
+"squares |Re|², |Im|²",0,43,85.6875
+"squares |Re|², |Im|²",0,44,80.3125
+"squares |Re|², |Im|²",0,45,84.4375
+"squares |Re|², |Im|²",0,46,88.0625
+"squares |Re|², |Im|²",0,47,84.6875
+"squares |Re|², |Im|²",0,48,85.9375
+"squares |Re|², |Im|²",0,49,85.625
+"squares |Re|², |Im|²",0,50,81.75
+"squares |Re|², |Im|²",0,51,83.75
+"squares |Re|², |Im|²",0,52,85.8125
+"squares |Re|², |Im|²",0,53,86.1875
+"squares |Re|², |Im|²",0,54,83.8125
+"squares |Re|², |Im|²",0,55,89.125
+"squares |Re|², |Im|²",0,56,84.1875
+"squares |Re|², |Im|²",0,57,83.0625
+"squares |Re|², |Im|²",0,58,82.125
+"squares |Re|², |Im|²",0,59,84.8125
+"squares |Re|², |Im|²",0,60,86.375
+"squares |Re|², |Im|²",0,61,84.5
+"squares |Re|², |Im|²",0,62,84.5
+"squares |Re|², |Im|²",0,63,86.8125
+"squares |Re|², |Im|²",1,0,0
+"squares |Re|², |Im|²",1,1,0
+"squares |Re|², |Im|²",1,2,0
+"squares |Re|², |Im|²",1,3,0
+"squares |Re|², |Im|²",1,4,0
+"squares |Re|², |Im|²",1,5,0
+"squares |Re|², |Im|²",1,6,0
+"squares |Re|², |Im|²",1,7,0
+"squares |Re|², |Im|²",1,8,0
+"squares |Re|², |Im|²",1,9,84.5
+"squares |Re|², |Im|²",1,10,87.125
+"squares |Re|², |Im|²",1,11,83.1875
+"squares |Re|², |Im|²",1,12,83.5
+"squares |Re|², |Im|²",1,13,83.6875
+"squares |Re|², |Im|²",1,14,85.25
+"squares |Re|², |Im|²",1,15,86.375
+"squares |Re|², |Im|²",1,16,83.625
+"squares |Re|², |Im|²",1,17,83.3125
+"squares |Re|², |Im|²",1,18,84.3125
+"squares |Re|², |Im|²",1,19,82.1875
+"squares |Re|², |Im|²",1,20,86.8125
+"squares |Re|², |Im|²",1,21,87.125
+"squares |Re|², |Im|²",1,22,84.25
+"squares |Re|², |Im|²",1,23,82.75
+"squares |Re|², |Im|²",1,24,84.625
+"squares |Re|², |Im|²",1,25,0
+"squares |Re|², |Im|²",1,26,0
+"squares |Re|², |Im|²",1,27,0
+"squares |Re|², |Im|²",1,28,0
+"squares |Re|², |Im|²",1,29,0
+"squares |Re|², |Im|²",1,30,0
+"squares |Re|², |Im|²",1,31,0
+"squares |Re|², |Im|²",1,32,0
+"squares |Re|², |Im|²",1,33,0
+"squares |Re|², |Im|²",1,34,0
+"squares |Re|², |Im|²",1,35,0
+"squares |Re|², |Im|²",1,36,0
+"squares |Re|², |Im|²",1,37,0
+"squares |Re|², |Im|²",1,38,0
+"squares |Re|², |Im|²",1,39,0
+"squares |Re|², |Im|²",1,40,0
+"squares |Re|², |Im|²",1,41,0
+"squares |Re|², |Im|²",1,42,0
+"squares |Re|², |Im|²",1,43,0
+"squares |Re|², |Im|²",1,44,0
+"squares |Re|², |Im|²",1,45,0
+"squares |Re|², |Im|²",1,46,0
+"squares |Re|², |Im|²",1,47,0
+"squares |Re|², |Im|²",1,48,0
+"squares |Re|², |Im|²",1,49,0
+"squares |Re|², |Im|²",1,50,0
+"squares |Re|², |Im|²",1,51,0
+"squares |Re|², |Im|²",1,52,0
+"squares |Re|², |Im|²",1,53,0
+"squares |Re|², |Im|²",1,54,0
+"squares |Re|², |Im|²",1,55,0
+"squares |Re|², |Im|²",1,56,0
+"squares |Re|², |Im|²",1,57,0
+"squares |Re|², |Im|²",1,58,0
+"squares |Re|², |Im|²",1,59,0
+"squares |Re|², |Im|²",1,60,0
+"squares |Re|², |Im|²",1,61,0
+"squares |Re|², |Im|²",1,62,0
+"squares |Re|², |Im|²",1,63,0
+power words |Y|²,0,0,47.4375
+power words |Y|²,0,1,46.75
+power words |Y|²,0,2,47.125
+power words |Y|²,0,3,48.4375
+power words |Y|²,0,4,48.1875
+power words |Y|²,0,5,46.1875
+power words |Y|²,0,6,46.8125
+power words |Y|²,0,7,47.625
+power words |Y|²,0,8,48.6875
+power words |Y|²,0,9,46.875
+power words |Y|²,0,10,49.6875
+power words |Y|²,0,11,48.125
+power words |Y|²,0,12,47.5625
+power words |Y|²,0,13,47.9375
+power words |Y|²,0,14,47.75
+power words |Y|²,0,15,47.75
+power words |Y|²,0,16,46.8125
+power words |Y|²,0,17,47.625
+power words |Y|²,0,18,46.125
+power words |Y|²,0,19,47.6875
+power words |Y|²,0,20,47.25
+power words |Y|²,0,21,48.1875
+power words |Y|²,0,22,45.875
+power words |Y|²,0,23,47.1875
+power words |Y|²,0,24,48.9375
+power words |Y|²,0,25,46.25
+power words |Y|²,0,26,48.8125
+power words |Y|²,0,27,50.25
+power words |Y|²,0,28,51.3125
+power words |Y|²,0,29,48.125
+power words |Y|²,0,30,47.75
+power words |Y|²,0,31,46.6875
+power words |Y|²,0,32,47.125
+power words |Y|²,0,33,50.5625
+power words |Y|²,0,34,46.6875
+power words |Y|²,0,35,45.9375
+power words |Y|²,0,36,48.3125
+power words |Y|²,0,37,49
+power words |Y|²,0,38,46.875
+power words |Y|²,0,39,47.125
+power words |Y|²,0,40,49.75
+power words |Y|²,0,41,48.125
+power words |Y|²,0,42,48.75
+power words |Y|²,0,43,48.0625
+power words |Y|²,0,44,46.4375
+power words |Y|²,0,45,48.1875
+power words |Y|²,0,46,50.625
+power words |Y|²,0,47,48.125
+power words |Y|²,0,48,48.6875
+power words |Y|²,0,49,48.3125
+power words |Y|²,0,50,45.375
+power words |Y|²,0,51,46.9375
+power words |Y|²,0,52,45.25
+power words |Y|²,0,53,49.25
+power words |Y|²,0,54,46.4375
+power words |Y|²,0,55,46.4375
+power words |Y|²,0,56,48.1875
+power words |Y|²,0,57,47.375
+power words |Y|²,0,58,45.6875
+power words |Y|²,0,59,46.8125
+power words |Y|²,0,60,49.25
+power words |Y|²,0,61,47.0625
+power words |Y|²,0,62,46.6875
+power words |Y|²,0,63,47.5625
+power words |Y|²,1,0,0
+power words |Y|²,1,1,0
+power words |Y|²,1,2,0
+power words |Y|²,1,3,0
+power words |Y|²,1,4,0
+power words |Y|²,1,5,0
+power words |Y|²,1,6,0
+power words |Y|²,1,7,0
+power words |Y|²,1,8,0
+power words |Y|²,1,9,0
+power words |Y|²,1,10,48.6875
+power words |Y|²,1,11,48.125
+power words |Y|²,1,12,47.5625
+power words |Y|²,1,13,47.9375
+power words |Y|²,1,14,47.75
+power words |Y|²,1,15,47.75
+power words |Y|²,1,16,46.8125
+power words |Y|²,1,17,47.625
+power words |Y|²,1,18,46.125
+power words |Y|²,1,19,47.6875
+power words |Y|²,1,20,47.25
+power words |Y|²,1,21,48.1875
+power words |Y|²,1,22,45.875
+power words |Y|²,1,23,47.1875
+power words |Y|²,1,24,48.9375
+power words |Y|²,1,25,46.25
+power words |Y|²,1,26,0
+power words |Y|²,1,27,0
+power words |Y|²,1,28,0
+power words |Y|²,1,29,0
+power words |Y|²,1,30,0
+power words |Y|²,1,31,0
+power words |Y|²,1,32,0
+power words |Y|²,1,33,0
+power words |Y|²,1,34,0
+power words |Y|²,1,35,0
+power words |Y|²,1,36,0
+power words |Y|²,1,37,0
+power words |Y|²,1,38,0
+power words |Y|²,1,39,0
+power words |Y|²,1,40,0
+power words |Y|²,1,41,0
+power words |Y|²,1,42,0
+power words |Y|²,1,43,0
+power words |Y|²,1,44,0
+power words |Y|²,1,45,0
+power words |Y|²,1,46,0
+power words |Y|²,1,47,0
+power words |Y|²,1,48,0
+power words |Y|²,1,49,0
+power words |Y|²,1,50,0
+power words |Y|²,1,51,0
+power words |Y|²,1,52,0
+power words |Y|²,1,53,0
+power words |Y|²,1,54,0
+power words |Y|²,1,55,0
+power words |Y|²,1,56,0
+power words |Y|²,1,57,0
+power words |Y|²,1,58,0
+power words |Y|²,1,59,0
+power words |Y|²,1,60,0
+power words |Y|²,1,61,0
+power words |Y|²,1,62,0
+power words |Y|²,1,63,0
+accumulator output registers,0,0,51.625
+accumulator output registers,0,1,54.9375
+accumulator output registers,0,2,53.0625
+accumulator output registers,0,3,55.625
+accumulator output registers,0,4,58.25
+accumulator output registers,0,5,54.1875
+accumulator output registers,0,6,52.4375
+accumulator output registers,0,7,53.5625
+accumulator output registers,0,8,54.3125
+accumulator output registers,0,9,54.25
+accumulator output registers,0,10,53.9375
+accumulator output registers,0,11,55.5
+accumulator output registers,0,12,55
+accumulator output registers,0,13,52.6875
+accumulator output registers,0,14,55.875
+accumulator output registers,0,15,55.75
+accumulator output registers,0,16,54.3125
+accumulator output registers,0,17,54.5
+accumulator output registers,0,18,54.8125
+accumulator output registers,0,19,56.75
+accumulator output registers,0,20,56.3125
+accumulator output registers,0,21,57
+accumulator output registers,0,22,51
+accumulator output registers,0,23,53.25
+accumulator output registers,0,24,52.9375
+accumulator output registers,0,25,54.1875
+accumulator output registers,0,26,57.625
+accumulator output registers,0,27,54
+accumulator output registers,0,28,55.5625
+accumulator output registers,0,29,56.6875
+accumulator output registers,0,30,55.0625
+accumulator output registers,0,31,52.625
+accumulator output registers,0,32,56.75
+accumulator output registers,0,33,51.5
+accumulator output registers,0,34,58.1875
+accumulator output registers,0,35,56.6875
+accumulator output registers,0,36,59.25
+accumulator output registers,0,37,54.1875
+accumulator output registers,0,38,54
+accumulator output registers,0,39,51.8125
+accumulator output registers,0,40,55.9375
+accumulator output registers,0,41,52.125
+accumulator output registers,0,42,55.5625
+accumulator output registers,0,43,55.0625
+accumulator output registers,0,44,53.3125
+accumulator output registers,0,45,55.375
+accumulator output registers,0,46,54.4375
+accumulator output registers,0,47,54.25
+accumulator output registers,0,48,56.4375
+accumulator output registers,0,49,53.8125
+accumulator output registers,0,50,54.1875
+accumulator output registers,0,51,54.75
+accumulator output registers,0,52,55.5625
+accumulator output registers,0,53,55.6875
+accumulator output registers,0,54,50.1875
+accumulator output registers,0,55,55.5625
+accumulator output registers,0,56,55
+accumulator output registers,0,57,53.9375
+accumulator output registers,0,58,55.8125
+accumulator output registers,0,59,57.4375
+accumulator output registers,0,60,53.75
+accumulator output registers,0,61,54.5625
+accumulator output registers,0,62,57.9375
+accumulator output registers,0,63,58.5625
+accumulator output registers,1,0,53.5625
+accumulator output registers,1,1,53.625
+accumulator output registers,1,2,54.5625
+accumulator output registers,1,3,56.5
+accumulator output registers,1,4,56.375
+accumulator output registers,1,5,55.125
+accumulator output registers,1,6,51.9375
+accumulator output registers,1,7,52.8125
+accumulator output registers,1,8,53.9375
+accumulator output registers,1,9,54.4375
+accumulator output registers,1,10,56.25
+accumulator output registers,1,11,53.5625
+accumulator output registers,1,12,55
+accumulator output registers,1,13,52.6875
+accumulator output registers,1,14,55.875
+accumulator output registers,1,15,55.75
+accumulator output registers,1,16,54.3125
+accumulator output registers,1,17,54.5
+accumulator output registers,1,18,54.8125
+accumulator output registers,1,19,56.75
+accumulator output registers,1,20,56.3125
+accumulator output registers,1,21,57
+accumulator output registers,1,22,51
+accumulator output registers,1,23,53.25
+accumulator output registers,1,24,52.9375
+accumulator output registers,1,25,54.1875
+accumulator output registers,1,26,57.625
+accumulator output registers,1,27,52.5
+accumulator output registers,1,28,55.375
+accumulator output registers,1,29,55.4375
+accumulator output registers,1,30,56.3125
+accumulator output registers,1,31,55.375
+accumulator output registers,1,32,53.375
+accumulator output registers,1,33,53.5
+accumulator output registers,1,34,54.625
+accumulator output registers,1,35,55.375
+accumulator output registers,1,36,56.625
+accumulator output registers,1,37,55.5625
+accumulator output registers,1,38,51.6875
+accumulator output registers,1,39,53.375
+accumulator output registers,1,40,53.625
+accumulator output registers,1,41,55.0625
+accumulator output registers,1,42,56.3125
+accumulator output registers,1,43,57.75
+accumulator output registers,1,44,55.375
+accumulator output registers,1,45,55.4375
+accumulator output registers,1,46,56.3125
+accumulator output registers,1,47,55.375
+accumulator output registers,1,48,53.375
+accumulator output registers,1,49,53.5
+accumulator output registers,1,50,54.625
+accumulator output registers,1,51,55.375
+accumulator output registers,1,52,56.625
+accumulator output registers,1,53,55.5625
+accumulator output registers,1,54,51.6875
+accumulator output registers,1,55,53.375
+accumulator output registers,1,56,53.625
+accumulator output registers,1,57,55.0625
+accumulator output registers,1,58,56.3125
+accumulator output registers,1,59,57.75
+accumulator output registers,1,60,55.375
+accumulator output registers,1,61,55.4375
+accumulator output registers,1,62,56.3125
+accumulator output registers,1,63,55.375

@@ -1,0 +1,17 @@
+property,configuration,window_cycles,result,seconds,negative_controls,yosys
+butterfly,W = 8,1,proved,9.1,broken copy (sign of one adder): refuted; window too short: refuted,0.33
+butterfly,W = 12,1,proved,18.0,,0.33
+butterfly,W = 16,1,proved,24.3,,0.33
+butterfly,W = 18,1,proved,25.7,,0.33
+butterfly,W = 24,1,proved,51.3,,0.33
+multiplier,"W = 8, T = 8",2,proved,0.2,broken copy (saturation limits swapped): refuted; window too short: refuted,0.33
+multiplier,"W = 12, T = 12",2,proved,0.2,,0.33
+multiplier,"W = 16, T = 12",2,proved,0.2,,0.33
+multiplier,"W = 16, T = 16",2,proved,0.2,,0.33
+multiplier,"W = 18, T = 18",2,proved,0.3,,0.33
+multiplier,"W = 24, T = 24",2,proved,0.3,,0.33
+commutator,D = 1,7,proved,0.1,broken copy (two switch inputs swapped): refuted; window too short: refuted,0.33
+commutator,D = 4,25,proved,0.3,,0.33
+commutator,D = 16,97,proved,2.0,,0.33
+commutator,D = 64,385,proved,28.5,,0.33
+"commutator, ce = 0",D = 4,1,proved,0.1,broken copy (clock enable ignored): refuted; window too short: refuted,0.33
