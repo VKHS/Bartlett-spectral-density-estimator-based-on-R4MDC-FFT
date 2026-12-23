@@ -1,0 +1,38 @@
+name: Board or tool result
+description: You synthesised the design or ran it on a board. Thank you for sharing the numbers.
+body:
+  - type: input
+    id: device
+    attributes:
+      label: Device or board
+      placeholder: Arty A7-100T, XC7A100T-1
+    validations:
+      required: true
+  - type: input
+    id: tool
+    attributes:
+      label: Tool and version
+      placeholder: Vivado 2025.1
+    validations:
+      required: true
+  - type: input
+    id: config
+    attributes:
+      label: Configuration
+      placeholder: N = 64, W = 16, T = 16, GATE_IDLE = 0, RTL (or HLS)
+    validations:
+      required: true
+  - type: textarea
+    id: numbers
+    attributes:
+      label: Numbers
+      value: |
+        | LUT | FF | DSP | BRAM | target clock | worst slack | power |
+        |---:|---:|---:|---:|---:|---:|---:|
+        | | | | | | | |
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes, changes, pictures

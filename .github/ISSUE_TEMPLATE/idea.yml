@@ -1,0 +1,11 @@
+name: Question or idea
+description: Ask about the design or propose an extension
+labels: [question]
+body:
+  - type: textarea
+    id: text
+    attributes:
+      label: Your question or idea
+      description: A list of prepared ideas is in docs/extension_ideas.md
+    validations:
+      required: true

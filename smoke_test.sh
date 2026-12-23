@@ -3,17 +3,20 @@
 # Smoke test of the R4MDC Bartlett PSD estimator.
 #
 #   ./smoke_test.sh                 N = 16, 64 (W = T = 16) and N = 64 (W = 10, T = 12)
-#   ./smoke_test.sh --full          + N = 256 and the RTL mutation test
-#   ./smoke_test.sh --only rtl      python | hls | rtl | matlab
+#   ./smoke_test.sh --full          + N = 256, mutation test, formal proofs, experiments
+#   ./smoke_test.sh --only rtl      python | hls | rtl | matlab | web | formal | experiments
 #
 # 1. Python unit tests                       (python3 + numpy/scipy/pytest)
 # 2. golden vectors                          (python3)
 # 3. HLS kernel C simulation                 (g++ or clang++)
-# 4. Verilog RTL simulation                  (Icarus Verilog)
+# 4. Verilog RTL: core, idle gating, AXI4-Stream wrapper      (Icarus Verilog)
 # 5. MATLAB / GNU Octave model               (octave-cli, octave or matlab)
+# 6. JavaScript model of the browser demo    (node)
+# 7. --full: formal proofs, register inventory                (Yosys)
+# 8. --full: checks of the experiments, few trials            (python3)
 #
-# Every comparison is bit-exact.  Missing tools give SKIP; the exit status is
-# non-zero if anything FAILs.  Logs: build/smoke_logs/.
+# Every comparison with the golden vectors is bit-exact.  Missing tools give SKIP; the
+# exit status is non-zero if anything FAILs.  Logs: build/smoke_logs/.
 # =============================================================================
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -25,7 +28,7 @@ while [ $# -gt 0 ]; do
     case "$1" in
         --full) FULL=1 ;;
         --only) ONLY="$2"; shift ;;
-        -h|--help) sed -n '2,18p' "$0"; exit 0 ;;
+        -h|--help) sed -n '2,21p' "$0"; exit 0 ;;
         *) echo "unknown option $1" >&2; exit 2 ;;
     esac
     shift
@@ -96,8 +99,12 @@ if want rtl; then
             run "RTL sim     N${N}_W${W}_T${T}" "$LOGS/rtl_N${N}_W${W}_T${T}.log" \
                 bash rtl/scripts/run_iverilog.sh "$N" "$W" "$T" 1
         done
+        run "RTL sim     N64 with GATE_IDLE = 1" "$LOGS/rtl_gated.log" bash rtl/scripts/run_iverilog.sh 64 16 16 1 1
+        run "RTL sim     N64 without input gaps" "$LOGS/rtl_nogaps.log" bash rtl/scripts/run_iverilog.sh 64 16 16 0 0
+        run "AXI wrapper N16_W16_T16" "$LOGS/axis_n16.log" bash rtl/scripts/run_axis.sh 16 16 16 0
+        run "AXI wrapper N64_W10_T12, gated" "$LOGS/axis_n64.log" bash rtl/scripts/run_axis.sh 64 10 12 1
         if [ "$FULL" = 1 ]; then
-            run "RTL mutation test (9 mutants)" "$LOGS/rtl_mutation.log" python3 rtl/scripts/mutation_test.py
+            run "RTL mutation test (14 mutants)" "$LOGS/rtl_mutation.log" python3 rtl/scripts/mutation_test.py
         fi
     else
         record "RTL sim" "SKIP (iverilog not found)"
@@ -117,6 +124,36 @@ if want matlab; then
             matlab -batch "cd('$ROOT/matlab'); exit(~smoke_test_matlab())"
     else
         record "MATLAB model" "SKIP (no octave/matlab)"
+    fi
+fi
+
+# -------------------------------------------------------------- 6. browser
+if want web; then
+    if command -v node >/dev/null 2>&1; then
+        run "browser model (JavaScript)" "$LOGS/web.log" node docs/demo/test_model.js \
+            "N16_W16_T16" "N64_W16_T16" "N64_W10_T12"
+    else
+        record "browser model (JavaScript)" "SKIP (node not found)"
+    fi
+fi
+
+# --------------------------------------------------------------- 7. formal
+if [ "$FULL" = 1 ] || [ "$ONLY" = formal ]; then
+    if want formal; then
+        if command -v yosys >/dev/null 2>&1 || command -v yowasp-yosys >/dev/null 2>&1; then
+            run "formal proofs (one per property)" "$LOGS/formal.log" python3 rtl/scripts/run_formal.py --quick
+            run "register inventory vs RTL" "$LOGS/inventory.log" python3 rtl/scripts/register_inventory.py --check
+        else
+            record "formal proofs" "SKIP (yosys not found)"
+        fi
+    fi
+fi
+
+# ---------------------------------------------------------- 8. experiments
+if [ "$FULL" = 1 ] || [ "$ONLY" = experiments ]; then
+    if want experiments; then
+        run "experiments E1-E9, few trials" "$LOGS/experiments.log" python3 experiments/run_all.py --quick \
+            --only e01 e02 e03 e04 e05 e06 e07 e08 e09
     fi
 fi
 

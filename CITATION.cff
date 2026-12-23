@@ -9,8 +9,8 @@ authors:
     orcid: "https://orcid.org/0000-0003-4870-2768"
 repository-code: "https://github.com/VKHS/Bartlett-spectral-density-estimator-based-on-R4MDC-FFT"
 license: MIT
-version: "1.0.0"
-date-released: "2026-11-25"
+version: "1.1.0"
+date-released: "2026-12-23"
 keywords:
   - power spectral density
   - Bartlett method
@@ -39,4 +39,5 @@ preferred-citation:
   start: 1518
   end: 1522
   year: 2019
+  doi: "10.1109/IranianCEE.2019.8786645"
   url: "https://ieeexplore.ieee.org/document/8786645"

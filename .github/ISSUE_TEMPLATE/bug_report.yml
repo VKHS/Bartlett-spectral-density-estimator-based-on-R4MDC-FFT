@@ -1,0 +1,29 @@
+name: Something is wrong
+description: A wrong result, a failing test, an error in the documentation
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: How can it be reproduced?
+      description: Commands, configuration (N, W, T, GATE_IDLE), input signal
+      placeholder: |
+        rtl/scripts/run_iverilog.sh 64 12 10
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Output or log
+      render: text
+  - type: input
+    id: tools
+    attributes:
+      label: Tools and versions
+      placeholder: Icarus Verilog 12.0, Python 3.12, Ubuntu 24.04

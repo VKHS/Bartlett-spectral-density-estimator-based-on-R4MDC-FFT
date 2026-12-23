@@ -7,7 +7,7 @@ on:
 
 jobs:
   smoke:
-    name: Python, HLS C-sim, RTL (Icarus), MATLAB (Octave)
+    name: Python, HLS, RTL, MATLAB, browser, proofs, experiments
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
@@ -20,7 +20,7 @@ jobs:
       - name: Install simulators
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends iverilog octave g++ make
+          sudo apt-get install -y --no-install-recommends iverilog octave g++ make yosys
 
       - name: Install Python requirements
         run: python -m pip install -r python/requirements.txt
@@ -30,6 +30,8 @@ jobs:
           iverilog -V 2>&1 | head -n 1
           octave-cli --version | head -n 1
           g++ --version | head -n 1
+          node --version
+          yosys -V
           python --version
 
       - name: Smoke test (full)
@@ -44,3 +46,35 @@ jobs:
             build/smoke_logs
             build/rtl/*/sim.log
           if-no-files-found: ignore
+
+  netlist:
+    name: Synthesis with simulated netlist, N = 1024, notebook
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends verilator g++ make
+          python -m pip install -r python/requirements.txt yowasp-yosys==0.72.0.0.post1310 nbclient ipykernel
+
+      - name: 7-series synthesis, the netlist must reproduce the golden vectors
+        run: python rtl/scripts/synth_yosys.py --cfg 16:16:16 64:10:10
+
+      - name: RTL with N = 1024 (two million samples)
+        run: rtl/scripts/run_verilator.sh 1024 16 16
+
+      - name: Quick-start notebook
+        run: python notebooks/run_notebook.py --check
+
+      - name: Install the Python model as a package
+        run: |
+          python -m venv /tmp/clean
+          /tmp/clean/bin/pip install -q ./python
+          cd /tmp && /tmp/clean/bin/python -c "import numpy as np, bartlett_r4mdc as b; f, p = b.hardware_psd(np.sin(0.9*np.arange(4096))*0.5, w=12); print(b.__version__, f[np.argmax(p)])"
