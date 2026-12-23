@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bartlett-r4mdc"
+version = "1.1.0"
+description = "Bit-accurate model of a streaming Bartlett PSD estimator on a radix-4 multi-path delay commutator FFT"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Abdolvahab Khalili Sadaghiani"}]
+keywords = ["FPGA", "FFT", "power spectral density", "Bartlett", "fixed point", "radix-4", "signal processing"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
+]
+dependencies = ["numpy>=1.22", "scipy>=1.8"]
+
+[project.urls]
+Homepage = "https://github.com/VKHS/Bartlett-spectral-density-estimator-based-on-R4MDC-FFT"
+Paper = "https://doi.org/10.1109/IranianCEE.2019.8786645"
+
+[tool.setuptools]
+packages = ["bartlett_r4mdc"]

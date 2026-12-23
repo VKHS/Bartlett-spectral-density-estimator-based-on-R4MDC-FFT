@@ -12,8 +12,11 @@ bartlett      Bartlett accumulator (K = N) and floating-point references
 timing        closed-form pipeline schedule (RTL and untimed)
 signals       test signals with known spectra
 vectors       golden test vectors for the RTL / HLS / MATLAB benches
+noise_model   closed-form noise floor of the arithmetic
+api           hardware_psd(): one call, physical units, same conventions as scipy.signal.welch
 """
 
+from .api import hardware_psd
 from .bartlett import (bartlett_psd_fixed, bartlett_psd_float, fixed_to_float,
                        periodogram, sqnr_db)
 from .config import R4MDCConfig
@@ -27,7 +30,7 @@ __all__ = [
     "R4MDCConfig", "r4_fft_safe", "digit_reverse4", "hw_bin_order",
     "position_to_natural", "bartlett_psd_fixed", "bartlett_psd_float",
     "fixed_to_float", "periodogram", "sqnr_db", "R4MDCStream", "schedule",
-    "output_latency", "twiddle_table",
+    "output_latency", "twiddle_table", "hardware_psd",
 ]
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
