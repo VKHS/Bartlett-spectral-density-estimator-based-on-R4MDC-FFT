@@ -1,0 +1,77 @@
+CAPI=2:
+# FuseSoC core description (https://fusesoc.readthedocs.io)
+#
+#   fusesoc library add bartlett_psd https://github.com/VKHS/Bartlett-spectral-density-estimator-based-on-R4MDC-FFT
+#   fusesoc run --target=sim  vkhs:dsp:bartlett_psd_r4mdc       self-checking bench, N = 16, Icarus Verilog
+#   fusesoc run --target=lint vkhs:dsp:bartlett_psd_r4mdc       Verilator lint
+#   fusesoc run --target=synth vkhs:dsp:bartlett_psd_r4mdc      Vivado, Artix-7
+name: vkhs:dsp:bartlett_psd_r4mdc:1.1.0
+description: Streaming Bartlett power spectral density estimator on a radix-4 multi-path delay commutator FFT
+
+filesets:
+  rtl:
+    files:
+      - rtl/src/delay_line.v
+      - rtl/src/delay_commutator.v
+      - rtl/src/r4_butterfly.v
+      - rtl/src/twiddle_rom.v
+      - rtl/src/cmul_twiddle.v
+      - rtl/src/r4_twiddle_stage.v
+      - rtl/src/r4mdc_stage0.v
+      - rtl/src/r4mdc_stage.v
+      - rtl/src/r4mdc_fft.v
+      - rtl/src/bartlett_accumulator.v
+      - rtl/src/bartlett_psd_r4mdc.v
+      - rtl/src/bartlett_psd_axis.v
+    file_type: verilogSource-2005
+  rom:
+    files:
+      - rtl/mem/tw_N64_T16.mem: {file_type: user, copyto: tw_N64_T16.mem}
+  bench:
+    files:
+      - rtl/tb/tb_bartlett_psd_r4mdc.v
+    file_type: verilogSource-2005
+  vectors:                      # golden vectors of the Python model, N = 16, W = T = 16
+    files:
+      - rtl/tb/vectors_n16/in.mem: {copyto: in.mem}
+      - rtl/tb/vectors_n16/exp_fft.mem: {copyto: exp_fft.mem}
+      - rtl/tb/vectors_n16/exp_psd.mem: {copyto: exp_psd.mem}
+      - rtl/tb/vectors_n16/exp_bin.mem: {copyto: exp_bin.mem}
+      - rtl/tb/vectors_n16/twiddle.mem: {copyto: twiddle.mem}
+    file_type: user
+  constraints:
+    files:
+      - rtl/vivado/bartlett_psd_125mhz.xdc: {file_type: xdc}
+
+parameters:
+  LOG4N: {datatype: int, paramtype: vlogparam, default: 3, description: "stages S, N = 4^S"}
+  W: {datatype: int, paramtype: vlogparam, default: 16, description: data word length}
+  T: {datatype: int, paramtype: vlogparam, default: 16, description: twiddle word length}
+  GATE_IDLE: {datatype: int, paramtype: vlogparam, default: 0, description: stop idle butterflies}
+  NEST: {datatype: int, paramtype: vlogparam, default: 2, description: "bench: estimates in the vector set"}
+  GAPS: {datatype: int, paramtype: vlogparam, default: 1, description: "bench: idle eighths of in_valid"}
+
+targets:
+  default: &default
+    filesets: [rtl, rom]
+    toplevel: bartlett_psd_axis
+    parameters: [LOG4N, W, T, GATE_IDLE]
+  sim:
+    filesets: [rtl, bench, vectors]
+    toplevel: tb_bartlett_psd_r4mdc
+    parameters: [LOG4N=2, W=16, T=16, NEST=2, GAPS, GATE_IDLE]
+    default_tool: icarus
+  lint:
+    <<: *default
+    default_tool: verilator
+    tools:
+      verilator:
+        mode: lint-only
+        verilator_options: [-Wno-WIDTH, -Wno-UNUSED, -Wno-DECLFILENAME, -Wno-TIMESCALEMOD]
+  synth:
+    <<: *default
+    filesets: [rtl, rom, constraints]
+    toplevel: bartlett_psd_r4mdc
+    default_tool: vivado
+    tools:
+      vivado: {part: xc7a100tcsg324-1}
