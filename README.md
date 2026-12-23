@@ -36,6 +36,7 @@ pp. 1518–1522 ([IEEE Xplore](https://ieeexplore.ieee.org/document/8786645)).
 
 **In the browser, nothing to install.** [The demo](https://vkhs.github.io/Bartlett-spectral-density-estimator-based-on-R4MDC-FFT/demo/)
 runs a bit-exact model on test signals, on an electrocardiogram or on your own signal, and steps through the pipeline clock by clock.
+It also works offline: open `docs/demo/index.html` in a clone, no server needed.
 
 **In Python.** `hardware_psd` is used like `scipy.signal.welch` and returns what the FPGA would return:
 
